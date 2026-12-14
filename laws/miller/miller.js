@@ -5,6 +5,8 @@
   const t = (k, v) => window.i18n.t(k, v);
   const SHOW = 4000, EACH = 3;
   const COLOR = { chunk: 'var(--s1)', block: 'var(--s2)' };
+  const cd = $('#cd'), cdBar = cd.querySelector('b'), cdTxt = cd.querySelector('span');
+  let cdTick = 0;
   const phone = $('#phone'), go = $('#go'), va = $('#va'), ans = $('#ans'), q = $('#q'), status = $('#status'), prog = $('#prog');
   let trials = [], idx = -1, phase = 'idle', num = '', results = [];
   const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -24,16 +26,29 @@
   }
   function next() {
     idx++; prog.style.width = (idx / trials.length * 100) + '%';
-    va.textContent = MASK; ans.value = ''; ans.disabled = true; q.textContent = '';
+    stopCountdown(); va.textContent = MASK; ans.value = ''; ans.disabled = true; q.textContent = '';
     if (idx >= trials.length) return finish();
     phase = 'ready'; setStatus();
   }
   function show() {
     num = Array.from({ length: 12 }, () => Math.floor(Math.random() * 10)).join('');
     va.textContent = trials[idx] === 'chunk' ? num.replace(/(\d{4})(?=\d)/g, '$1 ') : num;
-    phase = 'show'; setStatus();
-    setTimeout(() => { va.textContent = MASK; ans.disabled = false; ans.focus(); phase = 'type'; setStatus(); }, SHOW);
+    phase = 'show'; setStatus(); countdown();
+    setTimeout(() => { stopCountdown(); va.textContent = MASK; ans.disabled = false; ans.focus(); phase = 'type'; setStatus(); }, SHOW);
   }
+  // Visible countdown: a bar that drains over SHOW ms plus whole seconds left.
+  function countdown() {
+    let left = SHOW / 1000;
+    cdTxt.textContent = t('cd', { n: left }); cd.hidden = false;
+    cdBar.style.transition = 'none'; cdBar.style.transform = 'scaleX(1)'; cdBar.offsetWidth;
+    if (!reduced()) { cdBar.style.transition = `transform ${SHOW}ms linear`; cdBar.style.transform = 'scaleX(0)'; }
+    clearInterval(cdTick);
+    cdTick = setInterval(() => {
+      left--; cdTxt.textContent = t('cd', { n: Math.max(left, 0) });
+      if (reduced()) cdBar.style.transform = `scaleX(${Math.max(left, 0) * 1000 / SHOW})`;
+    }, 1000);
+  }
+  function stopCountdown() { clearInterval(cdTick); cd.hidden = true; }
   function check() {
     const typed = ans.value.replace(/\D/g, '');
     let ok = 0; for (let i = 0; i < 12; i++) if (typed[i] === num[i]) ok++;
