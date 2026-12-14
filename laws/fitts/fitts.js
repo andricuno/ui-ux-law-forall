@@ -14,6 +14,7 @@
 
   let trials = [], idx = -1, phase = 'idle', t0 = 0, misses = 0, startPt = null;
   let results = [], fit = null, device = 'mouse';
+  let pinned = null, hover = null, pressed = false; // results highlight state
 
   const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const center = el => { const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width, h: r.height }; };
@@ -37,7 +38,7 @@
 
   function start() {
     trials = shuffle(CONDS.flatMap(c => Array(EACH).fill(c)));
-    idx = -1; results = [];
+    idx = -1; results = []; pinned = hover = null; pressed = false; paintHl();
     phone.classList.add('live');
     $('#startBtn').hidden = true;
     $('.stage').scrollIntoView({ block: innerWidth <= 700 ? 'start' : 'center', behavior: reduced() ? 'auto' : 'smooth' });
@@ -143,16 +144,18 @@
     if (!results.length) return;
     const full = mean('full'), link = mean('link');
     const pct = Math.round((1 - full / link) * 100);
-    $('#summary').textContent = pct >= 1
+    // The verdict sentence is wrapped in <b> in the i18n strings; the values are numbers only.
+    $('#summary').innerHTML = pct >= 1
       ? t('sumFaster', { full: sec(full), link: sec(link), pct })
       : t('sumNot');
 
     $('#stats').innerHTML = CONDS.map(c => `
-      <div class="stat"><div class="k"><i class="sw" style="background:${COLOR[c]}"></i>${t('c_' + c)}</div>
+      <div class="stat" data-c="${c}" style="--c:${COLOR[c]}" tabindex="0" role="button" aria-pressed="false">
+      <div class="k">${miniPhone(c)}<span>${t('c_' + c)}</span></div>
       <div class="v num">${t('ms', { v: sec(mean(c)) })}</div>
       <div class="k">${t('avg')} · ${t('misses', { n: mean(c, 'misses') })}</div></div>`).join('');
 
-    $('#legend').innerHTML = CONDS.map(c => `<span><i style="background:${COLOR[c]}"></i>${t('c_' + c)}</span>`).join('')
+    $('#legend').innerHTML = CONDS.map(c => `<button type="button" data-c="${c}" aria-pressed="false"><i style="background:${COLOR[c]}"></i>${t('c_' + c)}</button>`).join('')
       + (fit ? `<span><i class="ln"></i>${t('fitLegend')}</span>` : '');
 
     renderChart();
@@ -185,7 +188,7 @@
     }
     results.forEach((r, i) => {
       const tip = t('tipDot', { c: t('c_' + r.c), mt: sec(r.mt), id: dec(r.ID) });
-      s += `<circle class="dot" tabindex="0" r="6" cx="${x(r.ID)}" cy="${y(r.mt)}" fill="${COLOR[r.c]}" data-tip="${tip}" aria-label="${tip}"><title>${tip}</title></circle>`;
+      s += `<circle class="dot" data-c="${r.c}" tabindex="0" r="6" cx="${x(r.ID)}" cy="${y(r.mt)}" fill="${COLOR[r.c]}" data-tip="${tip}" aria-label="${tip}"><title>${tip}</title></circle>`;
     });
     s += '</svg><div class="tip" id="tip"></div>';
     box.innerHTML = s;
@@ -202,7 +205,48 @@
       ['pointerenter', 'focus'].forEach(ev => d.addEventListener(ev, () => show(d)));
       ['pointerleave', 'blur'].forEach(ev => d.addEventListener(ev, () => { tipEl.style.display = 'none'; }));
     });
+    paintHl();
   }
+
+  // Mini phone for a result card: where the button sat and how big it was, in its chart colour.
+  // Boxes are in the demo phone's inner coordinates (304 x 584).
+  const BOX = { link: [248, 20, 40, 20, 0], btn: [248, 8, 44, 44, 22], chip: [16, 198, 64, 24, 12], full: [16, 516, 272, 52, 12] };
+  function miniPhone(c) {
+    const [x, y, w, h, r] = BOX[c], col = COLOR[c];
+    const shape = c === 'link'
+      ? `<rect x="${x}" y="${y + 4}" width="${w}" height="10" rx="3" fill="${col}"/><rect x="${x}" y="${y + 17}" width="${w}" height="4" fill="${col}"/><rect x="${x - 14}" y="${y - 10}" width="${w + 28}" height="${h + 20}" rx="20" fill="none" stroke="${col}" stroke-width="6"/>`
+      : c === 'chip'
+        ? `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="#fff" stroke="${col}" stroke-width="7"/>`
+        : `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${col}"/>`;
+    return `<svg class="mini" width="40" height="76" viewBox="-14 -14 332 612" aria-hidden="true"><rect x="-10" y="-10" width="324" height="604" rx="44" fill="#fff" stroke="#1c1b19" stroke-width="16"/>`
+      + `<circle cx="152" cy="380" r="30" fill="none" stroke="#94a3b8" stroke-width="5" stroke-dasharray="10 8"/>${shape}</svg>`;
+  }
+
+  // Linked highlight: hovering (or tapping) a card, a legend item or a dot shows only that button's data.
+  // A tap or click pins the highlight; tapping the same item again clears it.
+  function paintHl() {
+    const c = hover || pinned;
+    document.querySelectorAll('#results [data-c]').forEach(el => {
+      const on = el.dataset.c === c;
+      el.classList.toggle('is-hl', !!c && on);
+      el.classList.toggle('is-dim', !!c && !on);
+      if (el.hasAttribute('aria-pressed')) el.setAttribute('aria-pressed', String(pinned === el.dataset.c));
+    });
+  }
+  const res = $('#results');
+  res.addEventListener('pointerover', e => { const el = e.target.closest('[data-c]'); if (e.pointerType === 'mouse' && el) { hover = el.dataset.c; paintHl(); } });
+  res.addEventListener('pointerout', e => { if (e.pointerType === 'mouse' && hover && !e.relatedTarget?.closest?.('[data-c]')) { hover = null; paintHl(); } });
+  // Only a press that starts inside the results counts: the last test tap scrolls the page here,
+  // and its trailing click must not pin a card.
+  res.addEventListener('pointerdown', () => { pressed = true; });
+  res.addEventListener('click', e => {
+    if (!pressed && e.detail !== 0) return;
+    pressed = false;
+    const el = e.target.closest('[data-c]');
+    if (!el) { if (pinned) { pinned = null; paintHl(); } return; }
+    pinned = pinned === el.dataset.c ? null : el.dataset.c; hover = null; paintHl();
+  });
+  res.addEventListener('keydown', e => { const el = e.target.closest('.stat[data-c], .dot[data-c]'); if (el && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); el.dispatchEvent(new MouseEvent('click', { bubbles: true })); } });
 
   function renderCalc() {
     const w = +$('#w').value, d = +$('#d').value;
