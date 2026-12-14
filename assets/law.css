@@ -101,3 +101,16 @@
 .phone-intro .txt p{margin:0;font-size:16px;line-height:1.55;color:var(--ink)}
 .phone-intro .b{margin-top:auto;width:100%;height:52px;border:0;border-radius:14px;background:var(--lc);color:#fff;font-weight:600;box-shadow:0 4px 0 var(--lc-ink)}
 .phone-intro .b:active{transform:translateY(4px);box-shadow:none}
+
+/* Fitts results: time cards colour-coded to the chart, with a mini phone; linked highlight (fitts.js) */
+.rd .stat[data-c]{position:relative;cursor:pointer;border:2px solid color-mix(in srgb,var(--c) 35%,#fff);background:color-mix(in srgb,var(--c) 8%,#fff);transition:opacity 150ms,border-color 150ms,transform 150ms}
+.rd .stat[data-c]>.k:first-child{display:flex;align-items:center;gap:10px;margin-bottom:6px;color:var(--ink)}
+.rd .stat .mini{flex:none}
+.rd .legend button{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 10px;border:1px solid transparent;border-radius:18px;background:none;color:inherit;font:inherit;cursor:pointer;transition:opacity 150ms}
+.rd .legend button.is-hl{border-color:var(--line);color:var(--ink)}
+.rd .is-dim{opacity:.3}
+.rd .stat.is-hl{border-color:var(--c);transform:translateY(-2px)}
+.rd .chart .dot{transition:opacity 150ms,r 150ms}
+.rd .chart .dot.is-dim{opacity:.15}
+.rd .chart .dot.is-hl{r:8;stroke:var(--ink)}
+.rd a.b{text-decoration:none}
