@@ -19,6 +19,7 @@ window.I18N = {
     perMo: '{v}/mo', cta: 'Continue', goTxt: 'Show options'
   },
   id: {
+    logo: 'hukum ux', kick: 'Hukum 2 dari 7',
     nextBtn: 'Hukum berikutnya', nextK: 'Hukum berikutnya', nextN: 'Hukum Jakob',
     cmp: 'Sebagai perbandingan, sekali kedip mata butuh sekitar 0,1 sampai 0,4 detik.',
     fShow: 'Lihat rumusnya',

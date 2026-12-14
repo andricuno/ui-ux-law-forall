@@ -1,57 +1,61 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Fitts's law · UX laws for all</title>
 <meta name="description" content="Measure your own taps and see Fitts's law in your data. Example: the pay button on a loan bill screen.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Geist:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/tokens.css">
 <link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/brand.css">
+<link rel="stylesheet" href="../../assets/law.css">
 </head>
-<body>
-<div class="wrap">
+<body class="rd" style="--lc:var(--laut);--lc-ink:var(--laut-ink);--lc-tint:var(--laut-tint);--next-tint:var(--sambal-tint);--next-ink:var(--sambal-ink)">
+<div class="rd-wide">
   <header class="top">
-    <a class="home" href="../../" data-keep-lang data-i18n="site">UX laws for all</a>
-    <div class="lang" role="group" aria-label="Language / Bahasa">
-      <button type="button" data-lang="en">EN</button><button type="button" data-lang="id">ID</button>
+    <a class="home" href="../../" data-keep-lang><span data-i18n="logo">ux laws</span><i>.</i></a>
+    <div class="lang" role="group" aria-label="Bahasa / Language">
+      <button type="button" data-lang="id">ID</button><button type="button" data-lang="en">EN</button>
     </div>
   </header>
+</div>
 
-  <main>
-    <section class="hero">
-      <h1 data-i18n="h1">Fitts's law</h1>
-      <p class="law" data-i18n="law">Big buttons close to your thumb are quicker to tap, while small buttons far away take longer, because your hand has to travel further and then aim more carefully.</p>
-    </section>
+<main>
+  <div class="band">
+    <div class="rd-wide lhero">
+      <section class="copy">
+        <p class="kick" data-i18n="kick">Law 1 of 7</p>
+        <h1 data-i18n="h1">Fitts's law</h1>
+        <p class="law" data-i18n="law">Big buttons close to your thumb are quicker to tap, while small buttons far away take longer, because your hand has to travel further and then aim more carefully.</p>
+        <p data-i18n="try1">Here's a loan bill on a phone. Tap the circle, then tap Pay as fast as you can, 12 times. On a computer, click instead.</p>
+      </section>
 
-    <h2 data-i18n="tryH">Try it</h2>
-    <p data-i18n="try1">Here's a loan bill on a phone. In each round, the Pay button shows up in a different size and spot, so you can see which one is quickest for you.</p>
-    <p data-i18n="try2">Tap the circle first, then tap Pay as fast as you can. On a computer, click instead. You'll do this 12 times, and it works best on your phone with your thumb.</p>
-
-    <div class="stage">
-      <div class="phone" id="phone">
-        <button type="button" class="phone-start" id="startBtn"><span class="b pri" data-i18n="start">Start the test</span></button>
-        <div class="scr" aria-hidden="true">
-          <div class="bar" data-i18n="scrBar">Bill</div>
-          <div class="card">
-            <div class="k" data-i18n="scrDue">Amount due</div>
-            <div class="amt num">Rp1.250.000</div>
-            <div class="k" data-i18n="scrDate">Due on 15 December</div>
+      <div class="stage">
+        <div class="phone" id="phone">
+          <button type="button" class="phone-start" id="startBtn"><span class="b pri" data-i18n="start">Start the test</span></button>
+          <div class="scr" aria-hidden="true">
+            <div class="bar" data-i18n="scrBar">Bill</div>
+            <div class="card">
+              <div class="k" data-i18n="scrDue">Amount due</div>
+              <div class="amt num">Rp1.250.000</div>
+              <div class="k" data-i18n="scrDate">Due on 15 December</div>
+            </div>
+            <div class="hist">
+              <div class="k" style="border:0;padding-bottom:4px" data-i18n="scrHist">Previous payments</div>
+              <div><span data-i18n="scrNov">November</span><span class="num">Rp1.250.000</span></div>
+              <div><span data-i18n="scrOct">October</span><span class="num">Rp1.250.000</span></div>
+              <div><span data-i18n="scrSep">September</span><span class="num">Rp1.250.000</span></div>
+            </div>
           </div>
-          <div class="hist">
-            <div class="k" style="border:0;padding-bottom:4px" data-i18n="scrHist">Previous payments</div>
-            <div><span data-i18n="scrNov">November</span><span class="num">Rp1.250.000</span></div>
-            <div><span data-i18n="scrOct">October</span><span class="num">Rp1.250.000</span></div>
-            <div><span data-i18n="scrSep">September</span><span class="num">Rp1.250.000</span></div>
-          </div>
-        </div>
-        <button type="button" class="tg link" data-c="link" tabindex="-1" data-i18n="pay">Pay</button>
-        <button type="button" class="tg btn" data-c="btn" tabindex="-1" data-i18n="pay">Pay</button>
-        <button type="button" class="tg chip" data-c="chip" tabindex="-1" data-i18n="pay">Pay</button>
-        <button type="button" class="tg full" data-c="full" tabindex="-1" data-i18n="payBill">Pay bill</button>
-        <button type="button" class="go" id="go" tabindex="-1" data-i18n="goTxt">Tap here</button>
-        <div class="guide" id="g24"></div><div class="guide" id="g44"></div>
+          <button type="button" class="tg link" data-c="link" tabindex="-1" data-i18n="pay">Pay</button>
+          <button type="button" class="tg btn" data-c="btn" tabindex="-1" data-i18n="pay">Pay</button>
+          <button type="button" class="tg chip" data-c="chip" tabindex="-1" data-i18n="pay">Pay</button>
+          <button type="button" class="tg full" data-c="full" tabindex="-1" data-i18n="payBill">Pay bill</button>
+          <button type="button" class="go" id="go" tabindex="-1" data-i18n="goTxt">Tap here</button>
+          <div class="guide" id="g24"></div><div class="guide" id="g44"></div>
       </div>
 
       <div class="side">
@@ -62,6 +66,10 @@
       </div>
     </div>
 
+    </div>
+  </div>
+
+<div class="wrap">
     <section id="results" hidden>
       <h2 id="resH" tabindex="-1" data-i18n="resH">Your results</h2>
       <p class="summary" id="summary"></p>
@@ -75,6 +83,29 @@
         <div id="table"></div>
       </details>
       <div class="row" style="margin-top:12px"><button type="button" class="b" id="again" data-i18n="again">Try again</button><a class="b pri" href="../hick/" data-keep-lang><span data-i18n="nextBtn">Next law</span>&nbsp;<span aria-hidden="true">→</span></a></div>
+    </section>
+
+
+    <section class="morph" id="morph">
+      <p class="kick" data-i18n="mK">Why? · scroll slowly</p>
+      <h2 data-i18n="mH">One dot, three stories</h2>
+      <div class="mgrid">
+        <div class="mvis-wrap" aria-hidden="true">
+          <div class="mvis" id="mvis" data-step="0">
+            <div class="m-thumb"></div>
+            <div class="m-line"></div>
+            <div class="m-dot"><span data-i18n="pay">Pay</span></div>
+            <div class="m-bar m-bar1" id="mBar1"></div>
+            <div class="m-bar m-bar2" id="mBar2"></div>
+            <div class="m-lbl"><span id="mLbl1"></span><span id="mLbl2"></span></div>
+          </div>
+        </div>
+        <ol class="msteps">
+          <li data-step="0"><span class="n">01</span><h3 data-i18n="m1H">Far is slow</h3><p data-i18n="m1">Your thumb has to travel first. The further the dot is from your thumb, the longer it takes to get there.</p></li>
+          <li data-step="1"><span class="n">02</span><h3 data-i18n="m2H">Small is slow too</h3><p data-i18n="m2">A small dot makes you slow down at the end so you don't miss. That's why the "Pay" button is made wide and placed at the bottom, close to your thumb.</p></li>
+          <li data-step="2"><span class="n">03</span><h3 data-i18n="m3H">Here's your result</h3><p id="m3"></p></li>
+        </ol>
+      </div>
     </section>
 
     <h2 data-i18n="fH">How it works</h2>
@@ -145,14 +176,17 @@
       <b data-i18n="nextN">Hick's law</b>
       <span class="arr" aria-hidden="true">→</span>
     </a>
-  </main>
+</div>
+</main>
 
+<div class="wrap">
   <footer>
     <p data-i18n-html="foot">We wrote all the text and examples here ourselves, and nothing you do on this page is sent anywhere or saved. <a href="../../" data-keep-lang>All laws</a></p>
   </footer>
 </div>
 <script src="i18n.fitts.js"></script>
 <script src="../../assets/i18n.js"></script>
+<script src="../../assets/onboard.js"></script>
 <script src="fitts.js"></script>
 </body>
 </html>

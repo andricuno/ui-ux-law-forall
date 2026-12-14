@@ -14,6 +14,7 @@ window.I18N = {
     sv: '{v} sec', yourPick: 'your pick', axX: 'Real time (seconds)'
   },
   id: {
+    logo: 'hukum ux', kick: 'Hukum 6 dari 7',
     nextBtn: 'Hukum berikutnya', nextK: 'Hukum berikutnya', nextN: 'Ambang Doherty',
     title: 'Aturan peak-end · Hukum UX untuk semua',
     site: 'Hukum UX untuk semua',

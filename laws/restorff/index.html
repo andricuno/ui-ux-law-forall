@@ -1,50 +1,58 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Von Restorff effect · UX laws for all</title>
 <meta name="description" content="Find a service on an e-wallet home screen, with and without a highlight. See what a highlight does when it is on the wrong item.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Geist:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/tokens.css">
 <link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/brand.css">
+<link rel="stylesheet" href="../../assets/law.css">
 </head>
-<body>
-<div class="wrap">
+<body class="rd" style="--lc:var(--kunyit-ink);--lc-ink:var(--kunyit-ink);--lc-tint:var(--kunyit-tint);--next-tint:var(--cabai-tint);--next-ink:var(--cabai)">
+<div class="rd-wide">
   <header class="top">
-    <a class="home" href="../../" data-keep-lang data-i18n="site">UX laws for all</a>
-    <div class="lang" role="group" aria-label="Language / Bahasa">
-      <button type="button" data-lang="en">EN</button><button type="button" data-lang="id">ID</button>
+    <a class="home" href="../../" data-keep-lang><span data-i18n="logo">ux laws</span><i>.</i></a>
+    <div class="lang" role="group" aria-label="Bahasa / Language">
+      <button type="button" data-lang="id">ID</button><button type="button" data-lang="en">EN</button>
     </div>
   </header>
+</div>
 
-  <main>
-    <section class="hero">
-      <h1 data-i18n="h1">Von Restorff effect</h1>
-      <p class="law" data-i18n="law">When one item looks different from everything around it, people notice it first and remember it best.</p>
-    </section>
+<main>
+  <div class="band">
+    <div class="rd-wide lhero">
+      <section class="copy">
+        <p class="kick" data-i18n="kick">Law 5 of 7</p>
+        <h1 data-i18n="h1">Von Restorff effect</h1>
+        <p class="law" data-i18n="law">When one item looks different from everything around it, people notice it first and remember it best.</p>
+        <p data-i18n="try1">An e-wallet home screen has 12 services. Sometimes one tile stands out with a color and a label, and sometimes that's the tile you need, but sometimes it isn't.</p>
+        <p data-i18n="try2">Tap "Show menu", then tap the service the screen asks for as fast as you can. On a computer, click instead. You'll do this 9 times.</p>
+      </section>
 
-    <h2 data-i18n="tryH">Try it</h2>
-    <p data-i18n="try1">An e-wallet home screen has 12 services. Sometimes one tile stands out with a color and a label, and sometimes that's the tile you need, but sometimes it isn't.</p>
-    <p data-i18n="try2">Tap "Show menu", then tap the service the screen asks for as fast as you can. On a computer, click instead. You'll do this 9 times.</p>
+      <div class="stage">
+        <div class="phone vr" id="phone">
+          <button type="button" class="phone-start" id="startBtn"><span class="b pri" data-i18n="start">Start the test</span></button>
+          <div class="app-bar"><span class="back" aria-hidden="true">‹</span><span data-i18n="scrTitle">Pay and buy</span></div>
+          <div class="hk-ask" id="ask" style="top:60px"></div>
+          <div class="vr-grid" id="grid"></div>
+          <button type="button" class="app-cta mi-press" id="go" tabindex="-1" data-i18n="goTxt">Show menu</button>
+        </div>
 
-    <div class="stage">
-      <div class="phone vr" id="phone">
-        <button type="button" class="phone-start" id="startBtn"><span class="b pri" data-i18n="start">Start the test</span></button>
-        <div class="app-bar"><span class="back" aria-hidden="true">‹</span><span data-i18n="scrTitle">Pay and buy</span></div>
-        <div class="hk-ask" id="ask" style="top:60px"></div>
-        <div class="vr-grid" id="grid"></div>
-        <button type="button" class="app-cta mi-press" id="go" tabindex="-1" data-i18n="goTxt">Show menu</button>
-      </div>
-
-      <div class="side">
-        <p class="status" id="status" aria-live="polite"></p>
-        <div class="progress" aria-hidden="true"><i id="prog"></i></div>
-        <p class="k" data-i18n="note">Don't worry, your answers stay on your device.</p>
+        <div class="side">
+          <p class="status" id="status" aria-live="polite"></p>
+          <div class="progress" aria-hidden="true"><i id="prog"></i></div>
+          <p class="k" data-i18n="note">Don't worry, your answers stay on your device.</p>
+        </div>
       </div>
     </div>
+  </div>
 
+<div class="wrap">
     <section id="results" hidden>
       <h2 id="resH" tabindex="-1" data-i18n="resH">Your results</h2>
       <p class="summary" id="summary"></p>
@@ -90,14 +98,17 @@
       <b data-i18n="nextN">Peak-end rule</b>
       <span class="arr" aria-hidden="true">→</span>
     </a>
-  </main>
+</div>
+</main>
 
+<div class="wrap">
   <footer>
     <p data-i18n-html="foot">We wrote all the text and examples here ourselves, and nothing you do on this page is sent anywhere or saved. <a href="../../" data-keep-lang>All laws</a></p>
   </footer>
 </div>
 <script src="i18n.restorff.js"></script>
 <script src="../../assets/i18n.js"></script>
+<script src="../../assets/onboard.js"></script>
 <script src="../../assets/bars.js"></script>
 <script src="restorff.js"></script>
 </body>

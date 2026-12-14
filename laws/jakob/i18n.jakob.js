@@ -16,6 +16,7 @@ window.I18N = {
     hint: 'Test PIN: {v}'
   },
   id: {
+    logo: 'hukum ux', kick: 'Hukum 3 dari 7',
     nextBtn: 'Hukum berikutnya', nextK: 'Hukum berikutnya', nextN: 'Hukum Miller',
     title: 'Hukum Jakob · Hukum UX untuk semua',
     site: 'Hukum UX untuk semua',

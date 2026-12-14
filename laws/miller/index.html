@@ -1,51 +1,59 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Miller's law · UX laws for all</title>
 <meta name="description" content="Remember a virtual account number shown as one block or in groups of 4 digits. See how chunking helps your memory.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Geist:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/tokens.css">
 <link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/brand.css">
+<link rel="stylesheet" href="../../assets/law.css">
 </head>
-<body>
-<div class="wrap">
+<body class="rd" style="--lc:var(--pandan);--lc-ink:var(--pandan);--lc-tint:var(--pandan-tint);--next-tint:var(--kunyit-tint);--next-ink:var(--kunyit-ink)">
+<div class="rd-wide">
   <header class="top">
-    <a class="home" href="../../" data-keep-lang data-i18n="site">UX laws for all</a>
-    <div class="lang" role="group" aria-label="Language / Bahasa">
-      <button type="button" data-lang="en">EN</button><button type="button" data-lang="id">ID</button>
+    <a class="home" href="../../" data-keep-lang><span data-i18n="logo">ux laws</span><i>.</i></a>
+    <div class="lang" role="group" aria-label="Bahasa / Language">
+      <button type="button" data-lang="id">ID</button><button type="button" data-lang="en">EN</button>
     </div>
   </header>
+</div>
 
-  <main>
-    <section class="hero">
-      <h1 data-i18n="h1">Miller's law</h1>
-      <p class="law" data-i18n="law">We can only hold a few things in our head at once. That's why grouping information into small chunks makes it much easier to remember.</p>
-    </section>
+<main>
+  <div class="band">
+    <div class="rd-wide lhero">
+      <section class="copy">
+        <p class="kick" data-i18n="kick">Law 4 of 7</p>
+        <h1 data-i18n="h1">Miller's law</h1>
+        <p class="law" data-i18n="law">We can only hold a few things in our head at once. That's why grouping information into small chunks makes it much easier to remember.</p>
+        <p data-i18n="try1">When you pay a bill, you often have to type a 12-digit virtual account number. In this test, the app shows the number for 4 seconds, and then you type it from memory.</p>
+        <p data-i18n="try2">Some numbers appear as one block, like 880812345678, while others come in groups, like 8808 1234 5678. You'll do this 6 times.</p>
+      </section>
 
-    <h2 data-i18n="tryH">Try it</h2>
-    <p data-i18n="try1">When you pay a bill, you often have to type a 12-digit virtual account number. In this test, the app shows the number for 4 seconds, and then you type it from memory.</p>
-    <p data-i18n="try2">Some numbers appear as one block, like 880812345678, while others come in groups, like 8808 1234 5678. You'll do this 6 times.</p>
+      <div class="stage">
+        <div class="phone ml" id="phone">
+          <button type="button" class="phone-start" id="startBtn"><span class="b pri" data-i18n="start">Start the test</span></button>
+          <div class="app-bar"><span class="back" aria-hidden="true">‹</span><span data-i18n="scrTitle">Pay with virtual account</span></div>
+          <div class="app-card" style="top:60px"><div class="k" data-i18n="scrVa">Virtual account number</div><div class="amt num" id="va">•••• •••• ••••</div></div>
+          <input class="app-input" id="ans" style="top:176px" inputmode="numeric" autocomplete="off" maxlength="16" data-i18n-label="ansLabel" aria-label="Type the number" disabled>
+          <div class="app-q" id="q"></div>
+          <button type="button" class="app-cta mi-press" id="go" tabindex="-1" data-i18n="goTxt">Show number</button>
+        </div>
 
-    <div class="stage">
-      <div class="phone ml" id="phone">
-        <button type="button" class="phone-start" id="startBtn"><span class="b pri" data-i18n="start">Start the test</span></button>
-        <div class="app-bar"><span class="back" aria-hidden="true">‹</span><span data-i18n="scrTitle">Pay with virtual account</span></div>
-        <div class="app-card" style="top:60px"><div class="k" data-i18n="scrVa">Virtual account number</div><div class="amt num" id="va">•••• •••• ••••</div></div>
-        <input class="app-input" id="ans" style="top:176px" inputmode="numeric" autocomplete="off" maxlength="16" data-i18n-label="ansLabel" aria-label="Type the number" disabled>
-        <div class="app-q" id="q"></div>
-        <button type="button" class="app-cta mi-press" id="go" tabindex="-1" data-i18n="goTxt">Show number</button>
-      </div>
-
-      <div class="side">
-        <p class="status" id="status" aria-live="polite"></p>
-        <div class="progress" aria-hidden="true"><i id="prog"></i></div>
-        <p class="k" data-i18n="note">Don't worry, your answers stay on your device.</p>
+        <div class="side">
+          <p class="status" id="status" aria-live="polite"></p>
+          <div class="progress" aria-hidden="true"><i id="prog"></i></div>
+          <p class="k" data-i18n="note">Don't worry, your answers stay on your device.</p>
+        </div>
       </div>
     </div>
+  </div>
 
+<div class="wrap">
     <section id="results" hidden>
       <h2 id="resH" tabindex="-1" data-i18n="resH">Your results</h2>
       <p class="summary" id="summary"></p>
@@ -89,14 +97,17 @@
       <b data-i18n="nextN">Von Restorff effect</b>
       <span class="arr" aria-hidden="true">→</span>
     </a>
-  </main>
+</div>
+</main>
 
+<div class="wrap">
   <footer>
     <p data-i18n-html="foot">We wrote all the text and examples here ourselves, and nothing you do on this page is sent anywhere or saved. <a href="../../" data-keep-lang>All laws</a></p>
   </footer>
 </div>
 <script src="i18n.miller.js"></script>
 <script src="../../assets/i18n.js"></script>
+<script src="../../assets/onboard.js"></script>
 <script src="../../assets/bars.js"></script>
 <script src="miller.js"></script>
 </body>

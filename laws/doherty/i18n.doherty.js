@@ -13,6 +13,7 @@ window.I18N = {
     ms: '{v} sec', axX: 'Answers that felt instant'
   },
   id: {
+    logo: 'hukum ux', kick: 'Hukum 7 dari 7',
     nextBtn: 'Kembali ke hukum pertama', nextK: 'Kembali ke hukum pertama', nextN: 'Hukum Fitts',
     title: 'Ambang Doherty · Hukum UX untuk semua',
     site: 'Hukum UX untuk semua',

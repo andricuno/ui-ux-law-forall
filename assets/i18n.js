@@ -4,7 +4,7 @@
 (function () {
   const dict = window.I18N || { en: {}, id: {} };
   const q = new URLSearchParams(location.search).get('lang');
-  let lang = q === 'id' || q === 'en' ? q : (navigator.language || '').toLowerCase().startsWith('id') ? 'id' : 'en';
+  let lang = q === 'en' ? 'en' : 'id'; // Bahasa is the default; English only with ?lang=en
 
   // English text lives in the HTML. Copy it into the dictionary once.
   dict.en = dict.en || {};

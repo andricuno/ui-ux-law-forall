@@ -1,52 +1,60 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Peak-end rule · UX laws for all</title>
 <meta name="description" content="Watch two identity checks with different progress bars. Pick the one that felt shorter, then see the real times.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Geist:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/tokens.css">
 <link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/brand.css">
+<link rel="stylesheet" href="../../assets/law.css">
 </head>
-<body>
-<div class="wrap">
+<body class="rd" style="--lc:var(--cabai);--lc-ink:var(--cabai);--lc-tint:var(--cabai-tint);--next-tint:var(--terong-tint);--next-ink:var(--terong)">
+<div class="rd-wide">
   <header class="top">
-    <a class="home" href="../../" data-keep-lang data-i18n="site">UX laws for all</a>
-    <div class="lang" role="group" aria-label="Language / Bahasa">
-      <button type="button" data-lang="en">EN</button><button type="button" data-lang="id">ID</button>
+    <a class="home" href="../../" data-keep-lang><span data-i18n="logo">ux laws</span><i>.</i></a>
+    <div class="lang" role="group" aria-label="Bahasa / Language">
+      <button type="button" data-lang="id">ID</button><button type="button" data-lang="en">EN</button>
     </div>
   </header>
+</div>
 
-  <main>
-    <section class="hero">
-      <h1 data-i18n="h1">Peak-end rule</h1>
-      <p class="law" data-i18n="law">We don't remember an experience as the average of every moment. Instead, we remember how it felt at its most intense point (the peak) and at the end. After a day at a theme park, for example, you remember the wildest roller coaster and the ice cream on the way home.</p>
-    </section>
+<main>
+  <div class="band">
+    <div class="rd-wide lhero">
+      <section class="copy">
+        <p class="kick" data-i18n="kick">Law 6 of 7</p>
+        <h1 data-i18n="h1">Peak-end rule</h1>
+        <p class="law" data-i18n="law">We don't remember an experience as the average of every moment. Instead, we remember how it felt at its most intense point (the peak) and at the end. After a day at a theme park, for example, you remember the wildest roller coaster and the ice cream on the way home.</p>
+        <p data-i18n="try1">A loan app checks your ID card photo, and you'll watch two checks, each with a progress bar. They take different amounts of time and end in different ways.</p>
+        <p data-i18n="try2">Watch both checks without counting the seconds, then pick the one that felt shorter.</p>
+      </section>
 
-    <h2 data-i18n="tryH">Try it</h2>
-    <p data-i18n="try1">A loan app checks your ID card photo, and you'll watch two checks, each with a progress bar. They take different amounts of time and end in different ways.</p>
-    <p data-i18n="try2">Watch both checks without counting the seconds, then pick the one that felt shorter.</p>
+      <div class="stage">
+        <div class="phone pe" id="phone">
+          <button type="button" class="phone-start" id="startBtn"><span class="b pri" data-i18n="start">Start the test</span></button>
+          <div class="app-bar"><span class="back" aria-hidden="true">‹</span><span data-i18n="scrTitle">Verify your identity</span></div>
+          <div class="app-card" style="top:60px"><div class="k" id="pname"></div><div class="amt" style="font-size:18px" id="pmsg" data-i18n="scrMsg">Checking your ID card photo</div>
+            <div class="pe-bar" aria-hidden="true"><i id="pbar"></i></div><div class="k num" id="ppct">0%</div></div>
+          <div class="app-q" id="q"></div>
+          <div class="app-pair" id="rate" hidden><button type="button" class="mi-press" data-r="0" tabindex="-1" data-i18n="pick1">Check 1</button><button type="button" class="mi-press" data-r="1" tabindex="-1" data-i18n="pick2">Check 2</button></div>
+          <button type="button" class="app-cta mi-press" id="go" tabindex="-1"></button>
+        </div>
 
-    <div class="stage">
-      <div class="phone pe" id="phone">
-        <button type="button" class="phone-start" id="startBtn"><span class="b pri" data-i18n="start">Start the test</span></button>
-        <div class="app-bar"><span class="back" aria-hidden="true">‹</span><span data-i18n="scrTitle">Verify your identity</span></div>
-        <div class="app-card" style="top:60px"><div class="k" id="pname"></div><div class="amt" style="font-size:18px" id="pmsg" data-i18n="scrMsg">Checking your ID card photo</div>
-          <div class="pe-bar" aria-hidden="true"><i id="pbar"></i></div><div class="k num" id="ppct">0%</div></div>
-        <div class="app-q" id="q"></div>
-        <div class="app-pair" id="rate" hidden><button type="button" class="mi-press" data-r="0" tabindex="-1" data-i18n="pick1">Check 1</button><button type="button" class="mi-press" data-r="1" tabindex="-1" data-i18n="pick2">Check 2</button></div>
-        <button type="button" class="app-cta mi-press" id="go" tabindex="-1"></button>
-      </div>
-
-      <div class="side">
-        <p class="status" id="status" aria-live="polite"></p>
-        <div class="progress" aria-hidden="true"><i id="prog"></i></div>
-        <p class="k" data-i18n="note">Don't worry, your answers stay on your device.</p>
+        <div class="side">
+          <p class="status" id="status" aria-live="polite"></p>
+          <div class="progress" aria-hidden="true"><i id="prog"></i></div>
+          <p class="k" data-i18n="note">Don't worry, your answers stay on your device.</p>
+        </div>
       </div>
     </div>
+  </div>
 
+<div class="wrap">
     <section id="results" hidden>
       <h2 id="resH" tabindex="-1" data-i18n="resH">Your results</h2>
       <p class="summary" id="summary"></p>
@@ -89,14 +97,17 @@
       <b data-i18n="nextN">Doherty threshold</b>
       <span class="arr" aria-hidden="true">→</span>
     </a>
-  </main>
+</div>
+</main>
 
+<div class="wrap">
   <footer>
     <p data-i18n-html="foot">We wrote all the text and examples here ourselves, and nothing you do on this page is sent anywhere or saved. <a href="../../" data-keep-lang>All laws</a></p>
   </footer>
 </div>
 <script src="i18n.peak-end.js"></script>
 <script src="../../assets/i18n.js"></script>
+<script src="../../assets/onboard.js"></script>
 <script src="../../assets/bars.js"></script>
 <script src="peak-end.js"></script>
 </body>
