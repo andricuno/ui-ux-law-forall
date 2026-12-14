@@ -120,9 +120,15 @@
 /* Test guidance: a bigger instruction line, and the next button pulses while it waits for a tap */
 .rd .stage .status{font-size:17px;font-weight:600;color:var(--ink)}
 .rd .phone:has(.phone-start[hidden]):not(:has(.phone-intro:not([hidden]))) .app-cta:not(.off):not([hidden]){animation:cta-pulse 1.6s ease-out infinite}
-@keyframes cta-pulse{0%{box-shadow:0 4px 0 var(--lc-ink),0 0 0 0 color-mix(in srgb,var(--lc) 55%,transparent)}70%,100%{box-shadow:0 4px 0 var(--lc-ink),0 0 0 14px transparent}}
+@keyframes cta-pulse{0%{box-shadow:0 4px 0 var(--lc-ink),0 0 0 0 color-mix(in srgb,var(--lc) 55%,transparent)}70%,100%{box-shadow:0 4px 0 var(--lc-ink),0 0 0 6px transparent}}
 
 /* Hick: blurred placeholder rows before "Show options" (no text, fixed count) */
 .hk-skel{display:flex;align-items:center;justify-content:space-between;gap:12px;height:44px;padding:0 12px;margin:2px 0;border-radius:8px;filter:blur(2px);opacity:.7}
 .hk-skel i{display:block;height:12px;border-radius:6px;background:var(--well)}
 .hk-skel i:first-child{width:38%}.hk-skel i:last-child{width:28%}
+/* Miller: countdown while the number is on screen */
+.cd{display:flex;align-items:center;gap:10px;margin-top:10px}
+.cd[hidden]{display:flex;visibility:hidden}
+.cd i{flex:1;height:6px;border-radius:3px;background:var(--well);overflow:hidden}
+.cd b{display:block;height:100%;background:var(--lc);transform-origin:left}
+.cd span{font-size:13px;font-weight:600;color:var(--ink);min-width:4.5em;text-align:right;font-variant-numeric:tabular-nums}
