@@ -21,6 +21,9 @@
     if (seen || !e.target.closest('#startBtn')) return;
     e.stopPropagation(); e.preventDefault();
     startBtn.hidden = true; card.hidden = false;
+    // Bring the whole test area into view (on phones the stage fills the screen from the top).
+    const stage = phone.closest('.stage') || phone;
+    stage.scrollIntoView({ block: innerWidth <= 760 ? 'start' : 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     card.querySelector('button').focus({ preventScroll: true });
   }, true);
   card.querySelector('button').addEventListener('click', () => {

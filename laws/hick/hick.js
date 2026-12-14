@@ -44,6 +44,10 @@
     chips.innerHTML = ''; ask.textContent = ''; chips.classList.remove('idle');
     if (idx >= trials.length) return finish();
     phase = 'ready';
+    // Placeholder rows while waiting for "Show options": blurred, text-free and always 4,
+    // so they give away neither the tenors nor how many options are coming.
+    chips.innerHTML = '<li class="hk-skel"><i></i><i></i></li>'.repeat(4);
+    chips.classList.add('idle');
     setStatus();
   }
 
@@ -52,7 +56,7 @@
     const opts = shuffle([...POOL]).slice(0, n).sort((a, b) => a - b);
     cur = { n, want: opts[Math.floor(Math.random() * n)] };
     ask.textContent = t('ask', { v: tenor(cur.want) });
-    chips.innerHTML = opts.map(m => row(m)).join('');
+    chips.innerHTML = opts.map(m => row(m)).join(''); chips.classList.remove('idle');
     phase = 'aim';
     t0 = e.timeStamp || performance.now();
     setStatus();
