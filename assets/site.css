@@ -1,5 +1,5 @@
 /* Page styles. Timing and colors come from tokens.css. */
-:root{--bg:light-dark(#ffffff,#141517);--stage:light-dark(#f6f7f8,#1a1c1f);
+:root{color-scheme:light;--bg:light-dark(#ffffff,#141517);--stage:light-dark(#f6f7f8,#1a1c1f);
   /* Chart series: validated categorical slots 1-4 (dataviz reference palette) */
   --s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);
   --s3:light-dark(#00b894,#00a888);--s4:light-dark(#f2a600,#d28e05)}

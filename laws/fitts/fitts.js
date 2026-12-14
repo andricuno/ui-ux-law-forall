@@ -134,6 +134,7 @@
     $('#results').hidden = false;
     renderResults();
     renderCalc();
+    renderMorph();
     $('#resH').focus({ preventScroll: true });
     $('#resH').scrollIntoView({ block: 'start', behavior: reduced() ? 'auto' : 'smooth' });
   }
@@ -141,8 +142,9 @@
   function renderResults() {
     if (!results.length) return;
     const full = mean('full'), link = mean('link');
-    $('#summary').textContent = full < link
-      ? t('sumFaster', { full: sec(full), link: sec(link), pct: Math.round((1 - full / link) * 100) })
+    const pct = Math.round((1 - full / link) * 100);
+    $('#summary').textContent = pct >= 1
+      ? t('sumFaster', { full: sec(full), link: sec(link), pct })
       : t('sumNot');
 
     $('#stats').innerHTML = CONDS.map(c => `
@@ -219,7 +221,33 @@
   $('#d').addEventListener('input', renderCalc);
 
   let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => results.length && phase === 'done' && renderChart(), 150); });
-  document.addEventListener('langchange', () => { setStatus(); renderResults(); renderCalc(); });
+  // Scroll story ("One dot, three stories"): the shape on the left follows the step in view.
+  // Step 3 shows the visitor's own link vs full-width averages, or sample numbers before the test.
+  const SAMPLE = { link: 710, full: 460 };
+  function renderMorph() {
+    const own = results.length && phase === 'done';
+    const link = own ? mean('link') : SAMPLE.link, full = own ? mean('full') : SAMPLE.full;
+    const top = Math.max(link, full);
+    $('#mBar1').style.height = Math.round(link / top * 240) + 'px';
+    $('#mBar2').style.height = Math.round(full / top * 240) + 'px';
+    $('#mLbl1').textContent = t('lblSmall', { v: sec(link) });
+    $('#mLbl2').textContent = t('lblBig', { v: sec(full) });
+    $('#m3').textContent = t(own ? 'm3You' : 'm3Ex', { link: sec(link), full: sec(full) });
+  }
+  const mvis = $('#mvis'), steps = document.querySelectorAll('.msteps li');
+  function setStep(i) {
+    mvis.dataset.step = i;
+    steps.forEach(li => li.classList.toggle('on', li.dataset.step === String(i)));
+  }
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && setStep(e.target.dataset.step)),
+      { rootMargin: '-45% 0px -45% 0px' });
+    steps.forEach(li => io.observe(li));
+  }
+  setStep(0);
+
+  document.addEventListener('langchange', () => { setStatus(); renderResults(); renderCalc(); renderMorph(); });
   setStatus();
   renderCalc();
+  renderMorph();
 })();

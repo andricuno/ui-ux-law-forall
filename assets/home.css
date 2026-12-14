@@ -1,0 +1,141 @@
+/* Home page (redesign). Layout from the approved board: hero mini test + law cards in a bento grid. */
+
+/* hero */
+.hero2{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:'copy box' 'res box';column-gap:56px;row-gap:24px;align-items:center;padding:56px 0 72px}
+.hero2 .copy{grid-area:copy;align-self:end;display:flex;flex-direction:column;gap:20px}
+.hero2 h1{margin:0;font-size:clamp(44px,6vw,72px);line-height:1}
+.hero2 .lead{margin:0;font-size:19px;line-height:1.6;color:#4b4b4b;max-width:46ch}
+.hero2 .cta-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.hero2 .note{font-size:14px;color:#5f6368}
+.hero2 .res{grid-area:res;align-self:start}
+.hero2 .box{grid-area:box;padding:28px;border-radius:22px 6px 22px 22px;background:var(--laut-tint)}
+.result{display:flex;flex-direction:column;gap:12px;padding:20px 22px;border-radius:18px;background:var(--laut-tint)}
+.result .rk{margin:0;font-size:15px;font-weight:600;color:var(--laut-ink)}
+.result .rv{margin:0;font-family:var(--mono);font-size:44px;font-weight:700;line-height:1.1;color:var(--laut-ink)}
+.result .rv small{font-size:16px}
+.result .rl{margin:0;font-size:16px;line-height:1.55}
+.result .row{display:flex;gap:12px;flex-wrap:wrap}
+
+/* the mini test screen */
+.mini{position:relative;width:280px;height:500px;border:8px solid var(--ink);border-radius:40px;background:#fff;overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.mini .st{position:absolute;top:16px;left:0;right:0;text-align:center;font-family:var(--mono);font-size:13px;color:#5f6368}
+.mini .idle{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.mini .idle i{width:64px;height:64px;border-radius:50%;background:var(--laut);animation:grow 2.4s ease-in-out infinite}
+.mini .dot{position:absolute;border:0;padding:0;border-radius:50%;background:var(--laut);cursor:pointer;animation:tdot 150ms ease-out}
+.mini .dot::after{content:"";position:absolute;inset:-6px;border-radius:50%}
+.mini .pg{position:absolute;bottom:14px;left:20px;right:20px;height:6px;border-radius:3px;background:var(--line)}
+.mini .pg i{display:block;height:6px;border-radius:3px;background:var(--laut);width:0;transition:width var(--dur-base) var(--ease-move)}
+.mini .cta-in{display:none}
+@keyframes grow{0%,100%{transform:translate(-30px,10px) scale(.45)}50%{transform:translate(30px,-10px) scale(1)}}
+@keyframes tdot{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+
+/* law cards */
+.laws2{display:flex;flex-direction:column;gap:36px;padding-bottom:72px}
+.laws2 h2{margin:0 0 -8px;font-size:36px;line-height:1.15}
+.bento{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:stretch;
+  grid-template-areas:'fitts hick hick' 'fitts hick hick' 'jakob miller vonr' 'peak doherty note'}
+.lc{position:relative;display:flex;flex-direction:column;gap:12px;padding:24px;border-radius:22px;text-decoration:none;color:var(--ink);background:var(--t)}
+.lc:hover{color:var(--ink)}
+.lc .no{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--c)}
+.lc .q{font-family:var(--display);font-weight:700;font-size:30px;line-height:1.05}
+.lc .d{font-size:14px;line-height:1.55}
+.lc .lc-go{font-weight:600;font-size:14px;color:var(--c)}
+.lc .foot{margin-top:auto;display:flex;flex-direction:column;gap:12px}
+.lc .snip{background:#fff;border-radius:14px}
+.c-fitts{grid-area:fitts;--t:var(--laut-tint);--c:var(--laut-ink);padding:28px;border-radius:22px 6px 22px 22px}
+.c-hick{grid-area:hick;--t:var(--sambal-tint);--c:var(--sambal-ink);padding:28px;border-radius:6px 22px 22px 22px}
+.c-jakob{grid-area:jakob;--t:var(--tinta-tint);--c:var(--tinta);border-radius:22px 6px 22px 22px}
+.c-miller{grid-area:miller;--t:var(--pandan-tint);--c:var(--pandan);border-radius:22px 22px 6px 22px}
+.c-vonr{grid-area:vonr;--t:var(--kunyit-tint);--c:var(--kunyit-ink);border-radius:22px 22px 22px 6px}
+.c-peak{grid-area:peak;--t:var(--cabai-tint);--c:var(--cabai);border-radius:22px 22px 6px 22px}
+.c-doherty{grid-area:doherty;--t:var(--terong-tint);--c:var(--terong);border-radius:6px 22px 22px 22px}
+.c-fitts .q,.c-hick .q{font-size:38px}
+.c-fitts .d,.c-hick .d{font-size:15px}
+
+/* Fitts snippet: bill screen with a looping finger */
+.f-phone{position:relative;width:230px;height:360px;margin-top:6px;border:6px solid var(--ink);border-radius:30px;background:#fff;padding:16px 14px;display:flex;flex-direction:column;gap:10px}
+.f-phone .hd{display:flex;justify-content:space-between;font-size:12px}
+.f-phone .hd span{color:var(--laut-ink);text-decoration:underline}
+.f-phone .amt{padding:12px;border-radius:12px;background:#f1f5f8;font-size:11px;color:var(--muted)}
+.f-phone .amt b{display:block;font-size:18px;color:var(--ink)}
+.f-phone .ln{height:8px;border-radius:4px;background:#eef1f4}
+.f-phone .pay{margin-top:auto;height:46px;border-radius:12px;background:var(--laut);color:#fff;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.finger{position:absolute;width:30px;height:30px;border-radius:50%;background:rgba(28,27,25,.28);border:2px solid rgba(255,255,255,.9);box-shadow:0 0 0 6px rgba(28,27,25,.08);pointer-events:none;animation:tap 4.5s cubic-bezier(.4,0,.2,1) infinite;opacity:0}
+@keyframes tap{0%{left:96px;top:190px;opacity:0;transform:scale(1)}10%{left:96px;top:190px;opacity:.9}38%{left:164px;top:8px;transform:scale(1)}42%{transform:scale(.75)}46%{left:164px;top:8px;transform:scale(1)}58%{left:96px;top:284px;transform:scale(1)}61%{transform:scale(.75)}64%{left:96px;top:284px;transform:scale(1);opacity:.9}80%,100%{left:96px;top:284px;opacity:0}}
+
+/* Hick snippet: tenor list (rows light up in turn) + sample result chart */
+.h-body{display:grid;grid-template-columns:290px minmax(0,300px);justify-content:space-between;gap:24px;flex:1}
+.h-left{display:flex;flex-direction:column;gap:20px}
+.h-list{padding:16px;display:flex;flex-direction:column;gap:8px;box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.h-list b{font-size:13px;font-weight:600}
+.h-list div{display:flex;justify-content:space-between;padding:15px 14px;border:1.5px solid #e7e0dc;border-radius:10px;font-size:14px;animation:hes 7s ease-in-out infinite}
+.h-list div span+span{color:var(--muted)}
+@keyframes hes{0%{border-color:#e7e0dc;background:#fff}4%,14%{border-color:var(--sambal);background:var(--sambal-tint)}18%,100%{border-color:#e7e0dc;background:#fff}}
+.h-chart{padding:20px;display:flex;flex-direction:column;gap:12px}
+.h-chart .kk{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--muted)}
+.h-bars{display:flex;align-items:flex-end;gap:8px;flex:1;min-height:200px}
+.h-bars div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;height:100%;font-size:13px}
+.h-bars i{width:52px;border-radius:8px 8px 3px 3px;background:var(--sambal)}
+.h-bars .v{font-family:var(--mono);font-size:12px}
+
+/* Jakob snippet: two keypads, right under the question (no gap) */
+.j-pads{display:flex;gap:16px;margin-top:4px}
+.j-pads>div{display:flex;flex-direction:column;gap:6px;font-family:var(--mono);font-size:11px;color:var(--tinta)}
+.j-pad{display:grid;grid-template-columns:repeat(3,26px);gap:5px;padding:10px;border-radius:12px;background:#fff}
+.j-pad span{height:26px;border-radius:6px;background:#eef0f5;font-size:12px;font-family:Geist,system-ui,sans-serif;color:var(--ink);display:flex;align-items:center;justify-content:center}
+.j-pad span.on{background:var(--tinta);color:#fff}
+
+/* Miller snippet: chat bubbles */
+.m-in,.m-out{padding:12px 14px;font-size:13px;line-height:1.5}
+.m-in{align-self:flex-start;border-radius:14px 14px 14px 4px;background:#fff}
+.m-out{align-self:flex-end;margin-right:6px;border-radius:14px 14px 4px 14px;background:var(--pandan);color:#fff}
+.m-in b,.m-out b{display:block;font-family:var(--mono);font-size:17px;letter-spacing:.02em}
+
+/* von Restorff snippet: service grid, one tile stands out */
+.v-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:250px;padding:12px}
+.v-grid span{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;color:var(--muted)}
+.v-grid span::before{content:"";width:30px;height:30px;border-radius:9px;background:#eceae6}
+.v-grid span.on{color:var(--ink);font-weight:600}
+.v-grid span.on::before{background:var(--kunyit)}
+
+/* Peak-end snippet: two progress bars */
+.p-bars{display:flex;flex-direction:column;gap:22px;max-width:220px;padding:18px;margin-top:4px}
+.p-bars div{display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--muted)}
+.p-bars i{display:block;height:12px;border-radius:6px;background:#f2e6ec}
+.p-bars i::before{content:"";display:block;height:12px;border-radius:6px;width:var(--w);background:var(--b)}
+.p-bars em{font-style:normal;font-weight:600;color:var(--cabai)}
+
+/* Doherty snippet: delay chips */
+.d-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.d-chips span{padding:8px 10px;border-radius:10px;background:#fff;font-family:var(--mono);font-size:13px}
+.d-chips span.on{outline:2px solid var(--terong)}
+
+/* share tile */
+.share{grid-area:note;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:20px;border-radius:22px;border:2px dashed #e4e1dc;background:none;font:inherit;color:var(--ink);cursor:pointer;text-align:center}
+.share b{font-family:var(--display);font-weight:700;font-size:26px;line-height:1.1}
+.share span{font-size:14px;font-weight:600;color:var(--muted)}
+.share:hover{border-color:var(--ink)}
+
+/* tablet: two columns */
+@media (max-width:1080px){
+  .bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:'fitts jakob' 'fitts miller' 'hick hick' 'vonr peak' 'doherty note'}
+}
+@media (max-width:820px){
+  .hero2{grid-template-columns:1fr;grid-template-areas:'copy' 'box' 'res';padding:24px 0 48px;row-gap:20px}
+  .hero2 .lead{font-size:17px}
+  .hero2 .cta-row .cb{display:none}
+  .hero2 .box{padding:20px;border-radius:22px;display:flex;flex-direction:column;align-items:center;gap:14px}
+  .mini{width:100%;height:360px;border:0;border-radius:16px;background:transparent}
+  .mini .cta-in{display:inline-flex;position:absolute;left:50%;top:62%;transform:translateX(-50%);white-space:nowrap}
+  .mini .cta-in:active{transform:translate(-50%,4px)}
+  .mini .idle{bottom:30%}
+  .mini .pg{background:#fff}
+  .h-body{grid-template-columns:minmax(0,290px)}
+  .h-chart{display:none}
+}
+/* phone: one column in law order */
+@media (max-width:640px){
+  .bento{grid-template-columns:1fr;grid-template-areas:'fitts' 'hick' 'jakob' 'miller' 'vonr' 'peak' 'doherty' 'note';gap:20px}
+  .laws2 h2{font-size:30px}
+  .c-fitts .q,.c-hick .q{font-size:32px}
+}

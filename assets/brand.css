@@ -1,0 +1,48 @@
+/* Redesign 2026-12: brand layer for pages with <body class="rd">.
+   Loads after site.css. Type: Fraunces (display), Geist (text), Space Mono (labels, numbers).
+   One colour per law; *-ink is the text shade that passes WCAG AA on its tint. */
+:root{color-scheme:light;
+  --paper:#ffffff;--ink:#1c1b19;--muted:#57534e;--line:#e5e5e5;
+  --laut:#1d6f9e;--laut-ink:#155478;--laut-tint:#dcebf4;
+  --sambal:#b8442c;--sambal-ink:#a63b25;--sambal-tint:#f6e3dc;
+  --tinta:#2c3e66;--tinta-tint:#e2e6f0;
+  --pandan:#3d6b47;--pandan-tint:#e3eedf;
+  --kunyit:#b7791f;--kunyit-ink:#865611;--kunyit-tint:#f6ead2;
+  --cabai:#a8326e;--cabai-tint:#f5dfe9;
+  --terong:#6b3f6e;--terong-tint:#eee0ee;
+  --accent:var(--laut);
+  --display:Fraunces,Georgia,serif;--mono:"Space Mono",ui-monospace,Menlo,monospace}
+.rd{background:var(--paper);color:var(--ink)}
+.rd .mono,.rd code{font-family:var(--mono)}
+.rd h1,.rd h2{font-family:var(--display);font-weight:700;letter-spacing:-.02em}
+.rd a:focus-visible,.rd button:focus-visible,.rd summary:focus-visible{outline:3px solid var(--laut);outline-offset:3px}
+.rd-wide{width:min(1312px,100% - 40px);margin:0 auto}
+@media (min-width:900px){.rd-wide{width:min(1312px,100% - 128px)}}
+
+/* header */
+.rd .top{border-bottom:0;padding:20px 0}
+.rd .top a.home{font-family:var(--display);font-weight:700;font-size:22px;letter-spacing:-.01em}
+.rd .top a.home i{font-style:normal;color:var(--laut)}
+.rd .lang{border:2px solid var(--line);border-radius:12px;font-weight:600}
+.rd .lang button{height:44px;min-width:52px;font-weight:600;background:#fff;color:#5f6368}
+.rd .lang button[aria-pressed="true"]{background:var(--ink);color:#fff}
+
+/* labels */
+.kick{margin:0;font-family:var(--mono);font-size:14px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;color:var(--laut-ink)}
+
+/* chunky buttons */
+.cb{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 22px;border-radius:14px;border:2px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-weight:600;text-decoration:none;cursor:pointer;box-shadow:0 4px 0 var(--line);transition:transform 80ms,box-shadow 80ms}
+.cb:active{transform:translateY(4px);box-shadow:0 0 0 transparent}
+.cb.pri{border:0;background:var(--laut);color:#fff;box-shadow:0 4px 0 var(--laut-ink)}
+.cb.big{height:56px;padding:0 28px;font-size:17px}
+.cb[disabled]{opacity:.6;cursor:default}
+
+/* card hover lift */
+.lift{transition:transform 200ms var(--ease-out)}
+@media (hover:hover){.lift:hover{transform:translateY(-4px)}}
+
+/* Animations run only while on screen: motion.js adds .is-on to [data-anim] */
+[data-anim]:not(.is-on),[data-anim]:not(.is-on) *{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){.rd *,.rd *::before,.rd *::after{animation:none!important;transition:none!important}}
+
+.rd footer{border-top:1px solid var(--line);color:var(--muted)}
