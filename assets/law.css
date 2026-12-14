@@ -2,15 +2,15 @@
 .rd{--accent:var(--lc)}
 .rd .kick{color:var(--lc-ink)}
 
-/* hero band with the test */
-.band{background:var(--lc-tint)}
+/* hero: white page; the law colour sits only behind the test (Erland picked option A, 2026-12-14) */
+.band{background:var(--paper)}
 .rd-wide.lhero{width:min(1120px,100% - 40px)}
 .lhero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:48px;align-items:center;padding:56px 0}
 .lhero .copy{display:flex;flex-direction:column;gap:16px;max-width:52ch}
 .lhero h1{margin:0;font-size:clamp(48px,7vw,72px);line-height:1}
 .lhero .law{margin:0;font-size:20px;line-height:1.55;color:var(--ink)}
 .lhero .copy p:not(.law):not(.kick){margin:0;font-size:16px;color:#3b4a5b}
-.rd .stage{display:flex;flex-direction:column;gap:10px;padding:0;background:none;width:320px}
+.rd .stage{display:flex;flex-direction:column;gap:10px;padding:20px;border-radius:28px 8px 28px 28px;background:var(--lc-tint);width:360px}
 .rd .stage .side{display:contents}
 .rd .stage .status{order:-2;min-height:2.8em;font-size:15px;line-height:1.4}
 .rd .stage .progress{order:-1;background:#fff}
@@ -23,7 +23,7 @@
 @media (max-width:760px){
   .lhero{grid-template-columns:1fr;gap:24px;padding:24px 0 32px}
   .lhero .law{font-size:18px}
-  .rd .stage{width:100%;scroll-margin-top:4px}
+  .rd .stage{width:auto;margin:0 -20px;padding:12px 20px 16px;border-radius:0;scroll-margin-top:4px}
 }
 
 /* reading column */
