@@ -6,46 +6,54 @@
 <title>Hick's law · UX laws for all</title>
 <meta name="description" content="Measure how fast you pick a loan tenor from 2, 4 or 8 options, and see Hick's law in your own data.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Geist:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/tokens.css">
 <link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/brand.css">
+<link rel="stylesheet" href="../../assets/law.css">
 </head>
-<body>
-<div class="wrap">
+<body class="rd" style="--lc:var(--sambal);--lc-ink:var(--sambal-ink);--lc-tint:var(--sambal-tint);--next-tint:var(--tinta-tint);--next-ink:var(--tinta)">
+<div class="rd-wide">
   <header class="top">
-    <a class="home" href="../../" data-keep-lang data-i18n="site">UX laws for all</a>
-    <div class="lang" role="group" aria-label="Language / Bahasa">
+    <a class="home" href="../../" data-keep-lang><span data-i18n="logo">ux laws</span><i>.</i></a>
+    <div class="lang" role="group" aria-label="Bahasa / Language">
       <button type="button" data-lang="id">ID</button><button type="button" data-lang="en">EN</button>
     </div>
   </header>
+</div>
 
-  <main>
-    <section class="hero">
-      <h1 data-i18n="h1">Hick's law</h1>
-      <p class="law" data-i18n="law">The more options you see, the longer it takes to pick one. Still, the extra time shrinks as the list grows, so going from 4 to 8 options adds about as much time as going from 2 to 4.</p>
-    </section>
+<main>
+  <div class="band">
+    <div class="rd-wide lhero">
+      <section class="copy">
+        <p class="kick" data-i18n="kick">Law 2 of 7</p>
+        <h1 data-i18n="h1">Hick's law</h1>
+        <p class="law" data-i18n="law">The more options you see, the longer it takes to pick one. Still, the extra time shrinks as the list grows, so going from 4 to 8 options adds about as much time as going from 2 to 4.</p>
+        <p data-i18n="try1">A paylater app asks you to pick a tenor, which is how many months you'll pay in installments. Each round, the phone shows 2, 4 or 8 options.</p>
+        <p data-i18n="try2">Tap "Show options", then tap the tenor the screen asks for as fast as you can. On a computer, click instead. You'll do this 12 times.</p>
+      </section>
 
-    <h2 data-i18n="tryH">Try it</h2>
-    <p data-i18n="try1">A paylater app asks you to pick a tenor, which is how many months you'll pay in installments. Each round, the phone shows 2, 4 or 8 options.</p>
-    <p data-i18n="try2">Tap "Show options", then tap the tenor the screen asks for as fast as you can. On a computer, click instead. You'll do this 12 times.</p>
+      <div class="stage">
+        <div class="phone hk" id="phone">
+          <button type="button" class="phone-start" id="startBtn"><span class="b pri" data-i18n="start">Start the test</span></button>
+          <div class="app-bar"><span class="back" aria-hidden="true">‹</span><span data-i18n="scrTitle">Choose a tenor</span></div>
+          <div class="hk-sum"><span class="k" data-i18n="scrTotal">Total to pay</span><b class="num">Rp2.400.000</b></div>
+          <div class="hk-ask" id="ask"></div>
+          <ul class="mi-opts hk-list" id="chips"></ul>
+          <button type="button" class="app-cta mi-press" id="go" tabindex="-1"></button>
+        </div>
 
-    <div class="stage">
-      <div class="phone hk" id="phone">
-        <button type="button" class="phone-start" id="startBtn"><span class="b pri" data-i18n="start">Start the test</span></button>
-        <div class="app-bar"><span class="back" aria-hidden="true">‹</span><span data-i18n="scrTitle">Choose a tenor</span></div>
-        <div class="hk-sum"><span class="k" data-i18n="scrTotal">Total to pay</span><b class="num">Rp2.400.000</b></div>
-        <div class="hk-ask" id="ask"></div>
-        <ul class="mi-opts hk-list" id="chips"></ul>
-        <button type="button" class="app-cta mi-press" id="go" tabindex="-1"></button>
-      </div>
-
-      <div class="side">
-        <p class="status" id="status" aria-live="polite"></p>
-        <div class="progress" aria-hidden="true"><i id="prog"></i></div>
-        <p class="k" data-i18n="note">Don't worry, your taps stay on your device.</p>
+        <div class="side">
+          <p class="status" id="status" aria-live="polite"></p>
+          <div class="progress" aria-hidden="true"><i id="prog"></i></div>
+          <p class="k" data-i18n="note">Don't worry, your taps stay on your device.</p>
+        </div>
       </div>
     </div>
+  </div>
 
+<div class="wrap">
     <section id="results" hidden>
       <h2 id="resH" tabindex="-1" data-i18n="resH">Your results</h2>
       <p class="summary" id="summary"></p>
@@ -110,8 +118,10 @@
       <b data-i18n="nextN">Jakob's law</b>
       <span class="arr" aria-hidden="true">→</span>
     </a>
-  </main>
+</div>
+</main>
 
+<div class="wrap">
   <footer>
     <p data-i18n-html="foot">We wrote all the text and examples here ourselves, and nothing you do on this page is sent anywhere or saved. <a href="../../" data-keep-lang>All laws</a></p>
   </footer>

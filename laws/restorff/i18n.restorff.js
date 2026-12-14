@@ -16,6 +16,7 @@ window.I18N = {
     msv: '{v} sec', axX: 'Time to find the service (seconds)'
   },
   id: {
+    logo: 'hukum ux', kick: 'Hukum 5 dari 7',
     nextBtn: 'Hukum berikutnya', nextK: 'Hukum berikutnya', nextN: 'Aturan peak-end',
     cmp: 'Sebagai perbandingan, sekali kedip mata butuh sekitar 0,1 sampai 0,4 detik.',
     title: 'Efek von Restorff · Hukum UX untuk semua',

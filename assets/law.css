@@ -77,3 +77,11 @@
 .rd .next .k{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--next-ink)}
 .rd .next b{font-family:var(--display);font-weight:700;font-size:28px}
 .rd .next .arr{font-size:28px}
+
+/* app screens inside the demo phones (Hick, Jakob, Miller, von Restorff, Peak-end, Doherty) */
+.rd .app-cta{background:var(--lc);color:#fff;font-weight:600;border-radius:14px;box-shadow:0 4px 0 var(--lc-ink)}
+.rd .app-cta:active{transform:translateY(4px);box-shadow:none}
+.rd .app-pair button,.rd .app-btn2{border-width:2px;border-radius:14px;font-weight:600;box-shadow:0 4px 0 var(--line)}
+.rd .app-pair button:active,.rd .app-btn2:active{transform:translateY(4px);box-shadow:none}
+.rd .pe-bar i{background:var(--lc)}
+.rd .app-cta.off{background:var(--well);color:var(--muted);box-shadow:none}

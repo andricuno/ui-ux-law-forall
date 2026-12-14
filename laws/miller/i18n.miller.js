@@ -14,6 +14,7 @@ window.I18N = {
     axX: 'Correct digits (of 12)'
   },
   id: {
+    logo: 'hukum ux', kick: 'Hukum 4 dari 7',
     nextBtn: 'Hukum berikutnya', nextK: 'Hukum berikutnya', nextN: 'Efek von Restorff',
     title: 'Hukum Miller · Hukum UX untuk semua',
     site: 'Hukum UX untuk semua',
