@@ -14,6 +14,7 @@
 
   let trials = [], idx = -1, phase = 'idle', t0 = 0, misses = 0, startPt = null;
   let results = [], fit = null, device = 'mouse';
+  let pinned = null, hover = null, pressed = false; // results highlight state
 
   const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const center = el => { const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width, h: r.height }; };
@@ -37,7 +38,7 @@
 
   function start() {
     trials = shuffle(CONDS.flatMap(c => Array(EACH).fill(c)));
-    idx = -1; results = [];
+    idx = -1; results = []; pinned = hover = null; pressed = false; paintHl();
     phone.classList.add('live');
     $('#startBtn').hidden = true;
     $('.stage').scrollIntoView({ block: innerWidth <= 700 ? 'start' : 'center', behavior: reduced() ? 'auto' : 'smooth' });
@@ -223,7 +224,6 @@
 
   // Linked highlight: hovering (or tapping) a card, a legend item or a dot shows only that button's data.
   // A tap or click pins the highlight; tapping the same item again clears it.
-  let pinned = null, hover = null;
   function paintHl() {
     const c = hover || pinned;
     document.querySelectorAll('#results [data-c]').forEach(el => {
@@ -238,7 +238,6 @@
   res.addEventListener('pointerout', e => { if (e.pointerType === 'mouse' && hover && !e.relatedTarget?.closest?.('[data-c]')) { hover = null; paintHl(); } });
   // Only a press that starts inside the results counts: the last test tap scrolls the page here,
   // and its trailing click must not pin a card.
-  let pressed = false;
   res.addEventListener('pointerdown', () => { pressed = true; });
   res.addEventListener('click', e => {
     if (!pressed && e.detail !== 0) return;
@@ -247,7 +246,7 @@
     if (!el) { if (pinned) { pinned = null; paintHl(); } return; }
     pinned = pinned === el.dataset.c ? null : el.dataset.c; hover = null; paintHl();
   });
-  res.addEventListener('keydown', e => { const el = e.target.closest('.stat[data-c]'); if (el && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); el.click(); } });
+  res.addEventListener('keydown', e => { const el = e.target.closest('.stat[data-c], .dot[data-c]'); if (el && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); el.dispatchEvent(new MouseEvent('click', { bubbles: true })); } });
 
   function renderCalc() {
     const w = +$('#w').value, d = +$('#d').value;
