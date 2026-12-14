@@ -1,5 +1,5 @@
 /* Redesign 2026-12: brand layer for pages with <body class="rd">.
-   Loads after site.css. Type: Fraunces (display), Geist (text), Space Mono (labels, numbers).
+   Loads after site.css. Type: Bricolage Grotesque (display), Geist (text), Space Mono (labels, numbers).
    One colour per law; *-ink is the text shade that passes WCAG AA on its tint. */
 :root{color-scheme:light;
   --paper:#ffffff;--ink:#1c1b19;--muted:#57534e;--line:#e5e5e5;
@@ -11,17 +11,17 @@
   --cabai:#a8326e;--cabai-tint:#f5dfe9;
   --terong:#6b3f6e;--terong-tint:#eee0ee;
   --accent:var(--laut);
-  --display:Fraunces,Georgia,serif;--mono:"Space Mono",ui-monospace,Menlo,monospace}
+  --display:"Bricolage Grotesque",Geist,system-ui,sans-serif;--mono:"Space Mono",ui-monospace,Menlo,monospace}
 .rd{background:var(--paper);color:var(--ink)}
 .rd .mono,.rd code{font-family:var(--mono)}
-.rd h1,.rd h2{font-family:var(--display);font-weight:700;letter-spacing:-.02em}
+.rd h1,.rd h2{font-family:var(--display);font-weight:800;letter-spacing:-.02em}
 .rd a:focus-visible,.rd button:focus-visible,.rd summary:focus-visible{outline:3px solid var(--laut);outline-offset:3px}
 .rd-wide{width:min(1312px,100% - 40px);margin:0 auto}
 @media (min-width:900px){.rd-wide{width:min(1312px,100% - 128px)}}
 
 /* header */
 .rd .top{border-bottom:0;padding:20px 0}
-.rd .top a.home{font-family:var(--display);font-weight:700;font-size:22px;letter-spacing:-.01em}
+.rd .top a.home{font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:-.01em}
 .rd .top a.home i{font-style:normal;color:var(--laut)}
 .rd .lang{border:2px solid var(--line);border-radius:12px;font-weight:600}
 .rd .lang button{height:44px;min-width:52px;font-weight:600;background:#fff;color:#5f6368}

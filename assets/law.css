@@ -28,7 +28,7 @@
 
 /* reading column */
 .rd .wrap h2{font-size:32px;line-height:1.15;margin-top:64px;margin-bottom:14px}
-.rd .wrap h3{font-family:var(--display);font-weight:700;font-size:24px;letter-spacing:-.01em}
+.rd .wrap h3{font-family:var(--display);font-weight:800;font-size:24px;letter-spacing:-.01em}
 .rd .b{border-radius:12px;font-weight:600;min-height:48px}
 .rd .b.pri{background:var(--lc);border-color:var(--lc);color:#fff;box-shadow:0 4px 0 var(--lc-ink)}
 .rd .b.pri:active{transform:translateY(4px);box-shadow:none}
@@ -75,7 +75,7 @@
 /* next law */
 .rd .next{margin-top:72px;padding:24px 64px 24px 28px;border:0;border-radius:20px;background:var(--next-tint)}
 .rd .next .k{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--next-ink)}
-.rd .next b{font-family:var(--display);font-weight:700;font-size:28px}
+.rd .next b{font-family:var(--display);font-weight:800;font-size:28px}
 .rd .next .arr{font-size:28px}
 
 /* app screens inside the demo phones (Hick, Jakob, Miller, von Restorff, Peak-end, Doherty) */

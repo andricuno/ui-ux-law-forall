@@ -37,7 +37,7 @@
 .lc{position:relative;display:flex;flex-direction:column;gap:12px;padding:24px;border-radius:22px;text-decoration:none;color:var(--ink);background:var(--t)}
 .lc:hover{color:var(--ink)}
 .lc .no{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--c)}
-.lc .q{font-family:var(--display);font-weight:700;font-size:30px;line-height:1.05}
+.lc .q{font-family:var(--display);font-weight:800;font-size:30px;line-height:1.05}
 .lc .d{font-size:14px;line-height:1.55}
 .lc .lc-go{font-weight:600;font-size:14px;color:var(--c)}
 .lc .foot{margin-top:auto;display:flex;flex-direction:column;gap:12px}
@@ -112,7 +112,7 @@
 
 /* share tile */
 .share{grid-area:note;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:20px;border-radius:22px;border:2px dashed #e4e1dc;background:none;font:inherit;color:var(--ink);cursor:pointer;text-align:center}
-.share b{font-family:var(--display);font-weight:700;font-size:26px;line-height:1.1}
+.share b{font-family:var(--display);font-weight:800;font-size:26px;line-height:1.1}
 .share span{font-size:14px;font-weight:600;color:var(--muted)}
 .share:hover{border-color:var(--ink)}
 
