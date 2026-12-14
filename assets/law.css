@@ -114,3 +114,6 @@
 .rd .chart .dot.is-dim{opacity:.15}
 .rd .chart .dot.is-hl{r:8;stroke:var(--ink)}
 .rd a.b{text-decoration:none}
+/* the number is where to look: bold and bigger than the labels around it */
+.rd .stat .v{font-size:28px;font-weight:700;letter-spacing:-.02em;line-height:1.2;color:var(--ink)}
+.rd .summary b{font-weight:700;color:var(--ink)}

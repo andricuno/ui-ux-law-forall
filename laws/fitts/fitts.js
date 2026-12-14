@@ -143,8 +143,9 @@
     if (!results.length) return;
     const full = mean('full'), link = mean('link');
     const pct = Math.round((1 - full / link) * 100);
-    $('#summary').textContent = pct >= 1
-      ? t('sumFaster', { full: sec(full), link: sec(link), pct })
+    const B = v => `<b>${v}</b>`; // numbers only, so innerHTML is safe here
+    $('#summary').innerHTML = pct >= 1
+      ? t('sumFaster', { full: B(sec(full)), link: B(sec(link)), pct: B(pct) })
       : t('sumNot');
 
     $('#stats').innerHTML = CONDS.map(c => `
@@ -235,7 +236,13 @@
   const res = $('#results');
   res.addEventListener('pointerover', e => { const el = e.target.closest('[data-c]'); if (e.pointerType === 'mouse' && el) { hover = el.dataset.c; paintHl(); } });
   res.addEventListener('pointerout', e => { if (e.pointerType === 'mouse' && hover && !e.relatedTarget?.closest?.('[data-c]')) { hover = null; paintHl(); } });
+  // Only a press that starts inside the results counts: the last test tap scrolls the page here,
+  // and its trailing click must not pin a card.
+  let pressed = false;
+  res.addEventListener('pointerdown', () => { pressed = true; });
   res.addEventListener('click', e => {
+    if (!pressed && e.detail !== 0) return;
+    pressed = false;
     const el = e.target.closest('[data-c]');
     if (!el) { if (pinned) { pinned = null; paintHl(); } return; }
     pinned = pinned === el.dataset.c ? null : el.dataset.c; hover = null; paintHl();
