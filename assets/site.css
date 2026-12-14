@@ -1,8 +1,9 @@
 /* Page styles. Timing and colors come from tokens.css. */
 :root{color-scheme:light;--bg:light-dark(#ffffff,#141517);--stage:light-dark(#f6f7f8,#1a1c1f);
   /* Chart series: validated categorical slots 1-4 (dataviz reference palette) */
-  --s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);
-  --s3:light-dark(#00b894,#00a888);--s4:light-dark(#f2a600,#d28e05)}
+  /* Re-picked 2026-12-14: blue/teal and orange/amber were too close. Min CIE76 dE between any two:
+     60 normal vision, 42 deuteranopia, 27 protanopia (was 36 / 18 / 25). */
+  --s1:#2f6fdf;--s2:#b8338a;--s3:#16a34a;--s4:#f0a020}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Geist,system-ui,-apple-system,"Segoe UI",sans-serif}
