@@ -143,9 +143,9 @@
     if (!results.length) return;
     const full = mean('full'), link = mean('link');
     const pct = Math.round((1 - full / link) * 100);
-    const B = v => `<b>${v}</b>`; // numbers only, so innerHTML is safe here
+    // The verdict sentence is wrapped in <b> in the i18n strings; the values are numbers only.
     $('#summary').innerHTML = pct >= 1
-      ? t('sumFaster', { full: B(sec(full)), link: B(sec(link)), pct: B(pct) })
+      ? t('sumFaster', { full: sec(full), link: sec(link), pct })
       : t('sumNot');
 
     $('#stats').innerHTML = CONDS.map(c => `
