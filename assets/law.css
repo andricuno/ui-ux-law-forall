@@ -85,3 +85,12 @@
 .rd .app-pair button:active,.rd .app-btn2:active{transform:translateY(4px);box-shadow:none}
 .rd .pe-bar i{background:var(--lc)}
 .rd .app-cta.off{background:var(--well);color:var(--muted);box-shadow:none}
+
+/* Phone: keep the Start button inside the first screen */
+@media (max-width:760px){
+  .lhero{padding:16px 0 24px;gap:16px}
+  .lhero .copy{gap:10px}
+  .lhero h1{font-size:44px}
+  .lhero .law{font-size:17px;line-height:1.5}
+  .rd .phone-start{align-items:flex-start;padding-top:96px}
+}
