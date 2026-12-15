@@ -2,7 +2,7 @@
 
 Test the laws of UX on yourself. Each demo measures what you do. Then it shows your result next to what the law predicts. The examples come from fintech apps that people use today.
 
-**Live site:** https://erlandsalim.github.io/ui-ux-law-forall/
+**Live site:** https://erlandri.github.io/ui-ux-law-forall/
 
 Every page is in English and Bahasa Indonesia. Use the EN / ID switch, or add `?lang=id` to the URL.
 
@@ -32,7 +32,7 @@ The live site uses GitHub Pages. It serves the `main` branch, root folder.
 
 ## Files
 
-- `assets/tokens.css`: timing, easing and color tokens. They are the same as in [micro-interactions-library](https://github.com/erlandsalim/micro-interactions-library).
+- `assets/tokens.css`: timing, easing and color tokens. They are the same as in [micro-interactions-library](https://github.com/erlandri/micro-interactions-library).
 - `assets/site.css`: shared page styles.
 - `assets/i18n.js`: the language switch. English text is in the HTML. Bahasa Indonesia text is in each page's `i18n.*.js` file.
 - `laws/<law>/`: one folder for each law.
