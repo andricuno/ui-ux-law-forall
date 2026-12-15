@@ -16,17 +16,39 @@
   const label = () => { card.querySelector('.kick').textContent = T[lang()].k; card.querySelector('button').textContent = T[lang()].go; };
   label(); document.addEventListener('langchange', label);
 
+  const stage = phone.closest('.stage') || phone;
+  const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const tok = n => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(n)) || 0;
+
+  // After the card: the coloured band first grows to make room for the instruction and progress
+  // bar, then they fade in.
+  function grow() {
+    stage.classList.remove('ob-intro');
+    if (calm() || !stage.animate) return;
+    const gap = parseFloat(getComputedStyle(stage).rowGap) || 0;
+    const dur = tok('--dur-slow') || 300, fade = tok('--dur-base') || 220;
+    const ease = getComputedStyle(document.documentElement).getPropertyValue('--ease-move').trim() || 'ease';
+    stage.querySelectorAll('.status, .progress').forEach(el => {
+      if (getComputedStyle(el).display === 'none') return;
+      const h = el.getBoundingClientRect().height;
+      el.style.overflow = 'hidden';
+      el.animate([{ height: '0px', minHeight: '0px', marginBottom: -gap + 'px' }, { height: h + 'px', minHeight: '0px', marginBottom: '0px' }],
+        { duration: dur, easing: ease }).finished.then(() => { el.style.overflow = ''; }, () => {});
+      el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: fade, delay: dur, easing: 'ease-out', fill: 'backwards' });
+    });
+  }
+
   let seen = false;
   document.addEventListener('click', e => {
     if (seen || !e.target.closest('#startBtn')) return;
     e.stopPropagation(); e.preventDefault();
     startBtn.hidden = true; card.hidden = false;
+    stage.classList.add('ob-intro'); // no empty status band above the phone while the card shows
     // Bring the whole test area into view (on phones the stage fills the screen from the top).
-    const stage = phone.closest('.stage') || phone;
     stage.scrollIntoView({ block: innerWidth <= 760 ? 'start' : 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     card.querySelector('button').focus({ preventScroll: true });
   }, true);
   card.querySelector('button').addEventListener('click', () => {
-    seen = true; card.hidden = true; startBtn.hidden = false; startBtn.click();
+    seen = true; card.hidden = true; startBtn.hidden = false; startBtn.click(); grow();
   });
 })();
