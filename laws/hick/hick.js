@@ -18,7 +18,7 @@
   const tenor = m => t(m === 1 ? 'month1' : 'months', { n: m });
   const rp = v => 'Rp' + Math.round(v).toLocaleString('id-ID');
   const monthly = m => Math.round(2400000 * (1 + 0.0175 * m) / m / 1000) * 1000; // example flat rate, 1.75% a month
-  const row = (m, tag) => `<li class="mi-opt" data-m="${m}"><span class="ck"></span><span class="lb">${tenor(m)}</span><span class="n">${t('perMo', { v: rp(monthly(m)) })}</span></li>`;
+  const row = (m, tag) => `<li class="mi-opt" data-m="${m}" tabindex="0" role="button"><span class="ck"></span><span class="lb">${tenor(m)}</span><span class="n">${t('perMo', { v: rp(monthly(m)) })}</span></li>`;
   const median = a => { const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
 
   function setStatus() {
@@ -105,7 +105,9 @@
   function renderResults() {
     if (!results.length) return;
     const m2 = medOf(2), m8 = medOf(8), errs = results.filter(r => !r.ok).length;
-    let s = m8 > m2 ? t('sum', { a: sec(m2), b: sec(m8), pct: Math.round((m8 / m2 - 1) * 100) }) : t('sumNot');
+    const pct = Math.round((m8 / m2 - 1) * 100);
+    let s = pct >= 10 ? t('sum', { a: sec(m2), b: sec(m8), pct }) : pct >= 1 ? t('sumClose', { a: sec(m2), b: sec(m8) }) : t('sumNot');
+    if (!isNaN(m8)) $('#results').dataset.share = t('shareScore', { b: sec(m8) });
     if (errs) s += ' ' + t('errs', { n: errs });
     $('#summary').textContent = s;
     $('#legend').innerHTML = `<span><i style="background:var(--s1);opacity:.4"></i>${t('lgTap')}</span><span><i style="background:var(--s1)"></i>${t('lgMed')}</span>`

@@ -11,6 +11,9 @@ window.I18N = {
     sum: 'When the delay was 0.4 seconds or less, {a}% of the answers felt instant to you. When it was longer, {b}% did.',
     sumYes: 'That\'s the threshold: after about 0.4 seconds, you start to notice the wait.',
     sumNo: 'This time, the threshold didn\'t show clearly. That can happen with only 8 answers, so give it another go.',
+    shareAt: 'For me, an app starts to feel slow at {v} sec. What about you?',
+    shareAll: 'For me, even a 0.1 sec wait felt slow. Am I too impatient?',
+    shareNone: 'For me, even a 2.5 sec wait still felt instant. What about you?',
     ms: '{v} sec', axX: 'Answers that felt instant'
   },
   id: {
@@ -35,6 +38,9 @@ window.I18N = {
     sum: 'Saat jedanya 0,4 detik atau kurang, {a}% jawaban terasa instan bagimu. Saat lebih lama, {b}% yang terasa instan.',
     sumYes: 'Itulah ambangnya: setelah sekitar 0,4 detik, kamu mulai sadar sedang menunggu.',
     sumNo: 'Kali ini, ambangnya belum terlihat jelas. Itu bisa terjadi karena hanya ada 8 jawaban. Coba sekali lagi, ya.',
+    shareAt: 'Buatku, aplikasi mulai terasa lambat di {v} detik. Kalau kamu?',
+    shareAll: 'Buatku, jeda 0,1 detik pun sudah terasa lambat. Apa aku kurang sabar?',
+    shareNone: 'Buatku, jeda 2,5 detik pun masih terasa instan. Kalau kamu?',
     ms: '{v} detik', axX: 'Jawaban yang terasa instan',
     fH: 'Asal angka 0,4 detik',
     f1: 'Pada tahun 1982, dua peneliti IBM, Doherty dan Thadani, meneliti orang yang bekerja dengan komputer. Mereka menemukan bahwa saat komputer menjawab dalam waktu kurang dari 0,4 detik, orang bekerja jauh lebih cepat, karena alur pikiran mereka tidak terputus di antara langkah.',

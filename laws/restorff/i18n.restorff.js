@@ -14,6 +14,7 @@ window.I18N = {
     sumYes: 'So the highlight helped when it was on the right tile, but it slowed you down when it was on the wrong one.',
     sumNo: 'This time, the pattern didn\'t show clearly. That can happen with only 3 taps per case, so give it another go.',
     errs: 'You tapped the wrong tile {n} time(s), so those taps aren\'t in the chart.',
+    shareScore: 'I found the highlighted button in {a} sec. You?',
     msv: '{v} sec', axX: 'Time to find the service (seconds)'
   },
   id: {
@@ -42,6 +43,7 @@ window.I18N = {
     sumYes: 'Jadi, sorotan membantu saat ada di tile yang benar, tapi justru memperlambatmu saat ada di tile yang salah.',
     sumNo: 'Kali ini, polanya belum terlihat jelas. Itu bisa terjadi karena hanya ada 3 ketukan per kasus. Coba sekali lagi, ya.',
     errs: 'Kamu salah ketuk tile {n} kali, jadi ketukan itu tidak masuk grafik.',
+    shareScore: 'Aku menemukan tombol yang disorot dalam {a} detik. Kamu?',
     msv: '{v} detik', axX: 'Waktu untuk menemukan layanan (detik)',
     fH: 'Dari mana asalnya',
     f1: 'Pada tahun 1933, Hedwig von Restorff memberi orang daftar untuk dihafal. Setiap kali ada satu item yang berbeda dari yang lain, orang lebih mudah mengingatnya, makanya ini juga disebut efek isolasi.',

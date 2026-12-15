@@ -7,7 +7,7 @@
   const COLOR = { chunk: 'var(--s1)', block: 'var(--s2)' };
   const cd = $('#cd'), cdBar = cd.querySelector('b'), cdTxt = cd.querySelector('span');
   let cdTick = 0;
-  const phone = $('#phone'), go = $('#go'), va = $('#va'), ans = $('#ans'), q = $('#q'), status = $('#status'), prog = $('#prog');
+  const phone = $('#phone'), go = $('#go'), va = $('#va'), ans = $('#ans'), keys = $('#keys'), q = $('#q'), status = $('#status'), prog = $('#prog');
   let trials = [], idx = -1, phase = 'idle', num = '', results = [];
   const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   const MASK = '•••• •••• ••••';
@@ -26,7 +26,7 @@
   }
   function next() {
     idx++; prog.style.width = (idx / trials.length * 100) + '%';
-    stopCountdown(); va.textContent = MASK; ans.value = ''; ans.disabled = true; q.textContent = '';
+    stopCountdown(); va.textContent = MASK; ans.value = ''; ans.disabled = true; keys.classList.add('off'); q.textContent = '';
     if (idx >= trials.length) return finish();
     phase = 'ready'; setStatus();
   }
@@ -34,7 +34,7 @@
     num = Array.from({ length: 12 }, () => Math.floor(Math.random() * 10)).join('');
     va.textContent = trials[idx] === 'chunk' ? num.replace(/(\d{4})(?=\d)/g, '$1 ') : num;
     phase = 'show'; setStatus(); countdown();
-    setTimeout(() => { stopCountdown(); va.textContent = MASK; ans.disabled = false; ans.focus(); phase = 'type'; setStatus(); }, SHOW);
+    setTimeout(() => { stopCountdown(); va.textContent = MASK; ans.disabled = false; keys.classList.remove('off'); phase = 'type'; setStatus(); }, SHOW);
   }
   // Visible countdown: a bar that drains over SHOW ms plus whole seconds left.
   function countdown() {
@@ -54,11 +54,24 @@
     let ok = 0; for (let i = 0; i < 12; i++) if (typed[i] === num[i]) ok++;
     results.push({ k: trials[idx], ok });
     q.textContent = t('score', { n: ok });
-    phase = 'gap'; setStatus(); ans.disabled = true;
+    phase = 'gap'; setStatus(); ans.disabled = true; keys.classList.add('off');
     setTimeout(next, 1200);
   }
   go.addEventListener('click', () => { if (phase === 'ready') show(); else if (phase === 'type') check(); });
-  ans.addEventListener('keydown', e => { if (e.key === 'Enter' && phase === 'type') check(); });
+  // In-phone number pad, so no system keyboard covers the screen. Hardware keys work too.
+  const groups = d => d.replace(/(\d{4})(?=\d)/g, '$1 ');
+  function press(k) {
+    if (phase !== 'type') return;
+    const d = ans.value.replace(/\D/g, '');
+    ans.value = groups(k === 'del' ? d.slice(0, -1) : d.length < 12 ? d + k : d);
+  }
+  keys.addEventListener('pointerdown', e => { const b = e.target.closest('[data-d]'); if (b) { e.preventDefault(); press(b.dataset.d); } });
+  document.addEventListener('keydown', e => {
+    if (phase !== 'type' || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (/^\d$/.test(e.key)) { e.preventDefault(); press(e.key); }
+    else if (e.key === 'Backspace') { e.preventDefault(); press('del'); }
+    else if (e.key === 'Enter' && e.target.id !== 'go') { e.preventDefault(); check(); }
+  });
   $('#startBtn').addEventListener('click', start);
   $('#again').addEventListener('click', start);
 
@@ -73,7 +86,10 @@
   function render() {
     if (results.length < 2) return;
     const c = avg('chunk'), b = avg('block');
-    $('#summary').textContent = t('sum', { c: f1(c), b: f1(b) }) + ' ' + t(c > b ? 'sumYes' : 'sumNo');
+    const d = c - b, v = { c: f1(c), b: f1(b) };
+    $('#summary').textContent = d >= 0.5 ? t('sum', v) + ' ' + t('sumYes')
+      : d > -0.5 ? t('sumTie', v) + ' ' + t('sumNo') : t('sumUp', v) + ' ' + t('sumNo');
+    $('#results').dataset.share = t('shareScore', { c: f1(Math.max(c, b)) });
     renderBars($('#chart'), ['chunk', 'block'].map(k => ({ label: t('k_' + k), value: avg(k), color: COLOR[k], text: f1(avg(k)), dots: results.filter(r => r.k === k).map(r => r.ok) })),
       { max: 12, step: 3, axis: t('axX') });
   }

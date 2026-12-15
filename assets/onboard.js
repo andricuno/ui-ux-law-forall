@@ -51,4 +51,14 @@
   card.querySelector('button').addEventListener('click', () => {
     seen = true; card.hidden = true; startBtn.hidden = false; startBtn.click(); grow();
   });
+
+  // Keyboard play: the tests listen for pointerdown, so Enter or Space on a focused
+  // control inside the phone sends one. Native clicks still fire for click handlers.
+  phone.addEventListener('keydown', e => {
+    if ((e.key !== 'Enter' && e.key !== ' ') || e.repeat) return;
+    const el = e.target.closest('button, [role="button"]');
+    if (!el || !phone.contains(el) || el.closest('.phone-intro') || el.id === 'startBtn') return;
+    if (el.tagName !== 'BUTTON') e.preventDefault();
+    el.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true, pointerType: 'keyboard' }));
+  });
 })();

@@ -145,9 +145,10 @@
     const full = mean('full'), link = mean('link');
     const pct = Math.round((1 - full / link) * 100);
     // The verdict sentence is wrapped in <b> in the i18n strings; the values are numbers only.
-    $('#summary').innerHTML = pct >= 1
-      ? t('sumFaster', { full: sec(full), link: sec(link), pct })
+    $('#summary').innerHTML = pct >= 10 ? t('sumFaster', { full: sec(full), link: sec(link), pct })
+      : pct >= 1 ? t('sumClose', { full: sec(full), link: sec(link) })
       : t('sumNot');
+    $('#results').dataset.share = t('shareScore', { full: sec(full), link: sec(link) });
 
     $('#stats').innerHTML = CONDS.map(c => `
       <div class="stat" data-c="${c}" style="--c:${COLOR[c]}" tabindex="0" role="button" aria-pressed="false">

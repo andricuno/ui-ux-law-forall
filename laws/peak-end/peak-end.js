@@ -60,6 +60,7 @@
     if (pick === null) return;
     const iL = order.indexOf('L'), iS = order.indexOf('S'), fooled = pick === iL;
     $('#summary').textContent = t('sum', { l: iL + 1, s: iS + 1, d: sec(RUNS.L.ms - RUNS.S.ms) }) + ' ' + t(fooled ? 'sumYes' : 'sumNo', { p: pick + 1 });
+    $('#results').dataset.share = t(fooled ? 'shareYes' : 'shareNo');
     renderBars($('#chart'), [0, 1].map(i => ({ label: t('pick' + (i + 1)), value: RUNS[order[i]].ms, color: order[i] === 'L' ? 'var(--s1)' : 'var(--s2)', text: t('sv', { v: sec(RUNS[order[i]].ms) }) + (pick === i ? ' ✓' : '') })),
       { max: 10000, step: 2000, fmt: v => sec(v), axis: t('axX') });
   }

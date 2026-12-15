@@ -12,6 +12,8 @@ window.I18N = {
     sum: 'Check {l} actually took {d} sec longer than check {s}. However, check {l} sped up at the end, while check {s} slowed down.',
     sumYes: 'Yet you picked check {p} as the shorter one, because the good ending changed how you remember the wait.',
     sumNo: 'You picked check {p}, which really was shorter, so the ending didn\'t change your memory this time. Many people pick the other one, though.',
+    shareYes: 'Two loading bars, one clearly longer. I still guessed wrong. Will you?',
+    shareNo: 'Two loading bars, one clearly longer. I spotted it. Can you?',
     sv: '{v} sec', yourPick: 'your pick', axX: 'Real time (seconds)'
   },
   id: {
@@ -37,6 +39,8 @@ window.I18N = {
     sum: 'Pemeriksaan {l} sebenarnya {d} detik lebih lama daripada pemeriksaan {s}. Namun, pemeriksaan {l} makin cepat di akhir, sedangkan pemeriksaan {s} makin lambat.',
     sumYes: 'Kamu tetap memilih pemeriksaan {p} sebagai yang lebih singkat, karena akhir yang baik mengubah cara kamu mengingat waktu tunggunya.',
     sumNo: 'Kamu memilih pemeriksaan {p}, yang memang lebih singkat, jadi kali ini akhirnya tidak mengubah ingatanmu. Padahal, banyak orang memilih yang satunya.',
+    shareYes: 'Dua loading, satu jelas lebih lama. Aku tetap salah tebak. Kamu?',
+    shareNo: 'Dua loading, satu jelas lebih lama. Aku berhasil menebaknya. Kamu bisa?',
     sv: '{v} detik', yourPick: 'pilihanmu', axX: 'Waktu asli (detik)',
     fH: 'Dari mana asalnya',
     f1: 'Pada tahun 1993, Daniel Kahneman dan timnya meminta orang memasukkan tangan ke air dingin. Putaran pertama berlangsung 60 detik. Putaran kedua juga 60 detik, ditambah 30 detik lagi di air yang sedikit kurang dingin. Anehnya, kebanyakan orang memilih mengulang putaran yang lebih lama, karena akhirnya terasa lebih enak.',
