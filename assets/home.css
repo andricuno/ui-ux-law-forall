@@ -90,6 +90,12 @@
 .m-in{align-self:flex-start;border-radius:14px 14px 14px 4px;background:#fff}
 .m-out{align-self:flex-end;margin-right:6px;border-radius:14px 14px 4px 14px;background:var(--pandan);color:#fff}
 .m-in b,.m-out b{display:block;font-family:var(--mono);font-size:17px;letter-spacing:.02em}
+/* motion: someone types the number back, one group at a time (chunking). Static: "8808 12__ ____" */
+.m-type{position:relative;letter-spacing:0!important;white-space:pre}
+.m-typed{position:absolute;left:0;top:0;width:7ch;overflow:hidden;background:var(--pandan);box-shadow:2px 0 0 rgba(255,255,255,.9);
+  animation:mtype 7s step-end infinite,caret 1s step-end infinite}
+@keyframes mtype{0%{width:0}7.1%{width:1ch}9.3%{width:2ch}11.4%{width:3ch}13.6%{width:4ch}20.0%{width:5ch}22.1%{width:6ch}24.3%{width:7ch}26.4%{width:8ch}28.6%{width:9ch}35.0%{width:10ch}37.1%{width:11ch}39.3%{width:12ch}41.4%{width:13ch}43.6%{width:14ch}84.3%{width:0ch}100%{width:0}}
+@keyframes caret{50%{box-shadow:2px 0 0 transparent}}
 
 /* von Restorff snippet: service grid, one tile stands out */
 .v-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:250px;padding:12px}
@@ -104,6 +110,13 @@
 .p-bars i{display:block;height:12px;border-radius:6px;background:#f2e6ec}
 .p-bars i::before{content:"";display:block;height:12px;border-radius:6px;width:var(--w);background:var(--b)}
 .p-bars em{font-style:normal;font-weight:600;color:var(--cabai)}
+/* motion: both bars fill from empty; the second crawls, then rushes to the end and says "Almost done!" */
+.p-bars div:first-child i::before{animation:pfill1 7s linear infinite}
+.p-bars div:last-child i::before{animation:pfill2 7s var(--ease-move) infinite}
+.p-bars em{animation:palmost 7s var(--ease-out) infinite}
+@keyframes pfill1{0%,6%{width:0;opacity:1}70%,88%{width:var(--w);opacity:1}96%,100%{width:var(--w);opacity:0}}
+@keyframes pfill2{0%,6%{width:0;opacity:1}50%{width:22%}66%,88%{width:var(--w);opacity:1}96%,100%{width:var(--w);opacity:0}}
+@keyframes palmost{0%,62%{opacity:0;transform:translateY(4px)}70%,88%{opacity:1;transform:none}96%,100%{opacity:0}}
 
 /* Doherty snippet: delay chips */
 .d-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
