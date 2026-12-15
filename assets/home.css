@@ -84,9 +84,6 @@
 .j-pad{display:grid;grid-template-columns:repeat(3,26px);gap:5px;padding:10px;border-radius:12px;background:#fff}
 .j-pad span{height:26px;border-radius:6px;background:#eef0f5;font-size:12px;font-family:Geist,system-ui,sans-serif;color:var(--ink);display:flex;align-items:center;justify-content:center}
 .j-pad span.on{background:var(--tinta);color:#fff}
-/* motion: the 1 pulses softly on both pads (static under reduced motion) */
-.j-pad span.on{animation:jpulse 3.2s var(--ease-move) infinite}
-@keyframes jpulse{0%,40%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(44,62,102,.45)}12%{transform:scale(1.12)}30%{transform:scale(1);box-shadow:0 0 0 7px rgba(44,62,102,0)}}
 
 /* Miller snippet: chat bubbles */
 .m-in,.m-out{padding:12px 14px;font-size:13px;line-height:1.5}
@@ -106,9 +103,6 @@
 .v-grid span::before{content:"";width:30px;height:30px;border-radius:9px;background:#eceae6}
 .v-grid span.on{color:var(--ink);font-weight:600}
 .v-grid span.on::before{background:var(--kunyit)}
-/* motion: the Transfer tile pulses (offset from Jakob so the row doesn't blink in sync) */
-.v-grid span.on::before{animation:vpulse 3.2s var(--ease-move) 1.6s infinite}
-@keyframes vpulse{0%,40%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(183,121,31,.5)}12%{transform:scale(1.1)}30%{transform:scale(1);box-shadow:0 0 0 7px rgba(183,121,31,0)}}
 
 /* Peak-end snippet: two progress bars */
 .p-bars{display:flex;flex-direction:column;gap:22px;max-width:220px;padding:18px;margin-top:4px}
@@ -127,15 +121,7 @@
 /* Doherty snippet: delay chips */
 .d-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
 .d-chips span{padding:8px 10px;border-radius:10px;background:#fff;font-family:var(--mono);font-size:13px}
-/* motion (plays once when on screen): the highlight steps through each delay, then lands on 0.4 s */
-.d-chips span{outline:2px solid transparent}
-.d-chips span.on{outline-color:var(--terong)}
-.d-chips span:nth-child(1){animation:dflash .4s .4s}
-.d-chips span:nth-child(3){animation:dflash .4s 1.2s}
-.d-chips span:nth-child(4){animation:dflash .4s 1.6s}
-.d-chips span.on{animation:dland .5s var(--ease-spring) 2.2s both,dflash .4s .8s}
-@keyframes dflash{from,to{outline-color:var(--terong)}}
-@keyframes dland{from{outline-color:transparent;transform:scale(1)}50%{transform:scale(1.08)}to{outline-color:var(--terong);transform:scale(1)}}
+.d-chips span.on{outline:2px solid var(--terong)}
 
 /* share tile */
 .share{grid-area:note;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:20px;border-radius:22px;border:2px dashed #e4e1dc;background:none;font:inherit;color:var(--ink);cursor:pointer;text-align:center}
