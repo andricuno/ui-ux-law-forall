@@ -16,7 +16,7 @@ window.I18N = {
   },
   id: {
     logo: 'hukum ux', kick: 'Hukum 4 dari 7',
-    nextBtn: 'Hukum berikutnya', nextK: 'Hukum berikutnya', nextN: 'Efek von Restorff',
+    nextBtn: 'Hukum berikutnya', nextK: 'Berikutnya: Efek von Restorff', nextN: 'Tombol Transfer di mana?',
     title: 'Hukum Miller · Hukum UX untuk semua',
     site: 'Hukum UX untuk semua',
     h1: 'Hukum Miller',

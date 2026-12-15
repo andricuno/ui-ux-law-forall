@@ -27,18 +27,18 @@
       <div class="copy">
         <p class="kick" data-i18n="kick">Test 1 of 7 · Fitts's law</p>
         <h1 data-i18n="h1">How fast is your thumb?</h1>
-        <p class="lead" data-i18n="lead">Tap the blue dot as fast as you can, 6 times. In half a minute, you'll feel Fitts's law, the reason the "Pay" button is often made big.</p>
+        <p class="lead" data-i18n="lead">Just 6 taps. You'll see for yourself why "Pay" buttons are always so big.</p>
         <div class="cta-row">
-          <button type="button" class="cb pri big js-start" data-i18n="start">Start the test</button>
+          <button type="button" class="cb pri big js-start" data-i18n="start">Time my thumb</button>
           <span class="note" data-i18n="note">No sign-up. Nothing is saved.</span>
         </div>
       </div>
 
       <div class="box">
         <div class="mini" id="mini" data-anim>
-          <div class="st" id="miniSt" aria-live="polite" data-i18n="ready">Ready?</div>
+          <div class="st" id="miniSt" aria-live="polite" data-i18n="ready">Ready? Tap the blue dot as fast as you can.</div>
           <div class="idle" id="miniIdle" aria-hidden="true"><i></i></div>
-          <button type="button" class="cb pri big cta-in js-start" data-i18n="start">Start the test</button>
+          <button type="button" class="cb pri big cta-in js-start" data-i18n="start">Time my thumb</button>
           <div class="pg" aria-hidden="true"><i id="miniPg"></i></div>
         </div>
       </div>
@@ -48,8 +48,9 @@
           <p class="rk" data-i18n="resK">Your result</p>
           <p class="rv"><span id="miniAvg"></span> <small data-i18n="sec">seconds</small></p>
           <p class="rl" id="miniLesson"></p>
+          <p class="rl vs" id="miniVs"></p>
           <div class="row">
-            <a class="cb pri" href="laws/fitts/" data-keep-lang data-i18n="learn">Learn why</a>
+            <a class="cb pri" href="laws/fitts/" data-keep-lang data-i18n="learn">Why is that? →</a>
             <button type="button" class="cb js-start" data-i18n="again">Try again</button>
             <button type="button" class="cb js-share" data-i18n="shareBtn">Share this test</button>
           </div>
@@ -58,7 +59,7 @@
     </section>
 
     <section class="laws2">
-      <h2 data-i18n="allH">All 7 laws, one minute each</h2>
+      <h2 data-i18n="allH">7 tests, 1 minute each</h2>
       <div class="bento">
 
         <a class="lc lift c-fitts" href="laws/fitts/" data-keep-lang data-anim>
@@ -71,7 +72,7 @@
             <div class="ln"></div><div class="ln" style="width:70%"></div>
             <div class="pay" data-i18n="fPay">Pay</div>
           </div>
-          <span class="foot"><span class="d" data-i18n="fD">Tap both, 12 times each. We time you.</span><span class="lc-go" data-i18n="go">Try it, 1 minute →</span></span>
+          <span class="foot"><span class="d" data-i18n="fD">Tap two buttons in turn and see which one your thumb hits faster.</span><span class="lc-go" data-i18n="go">Try it, 1 minute →</span></span>
         </a>
 
         <a class="lc lift c-hick" href="laws/hick/" data-keep-lang data-anim>
@@ -119,7 +120,7 @@
 
         <a class="lc lift c-vonr" href="laws/restorff/" data-keep-lang>
           <span class="no" data-i18n="vNo">No. 05 · VON RESTORFF EFFECT</span>
-          <span class="q" data-i18n="vQ">Find the Transfer button.</span>
+          <span class="q" data-i18n="vQ">Where's the Transfer button?</span>
           <div class="snip v-grid" aria-hidden="true">
             <span data-i18n="vPulsa">Top-up</span><span data-i18n="vListrik">Power</span><span data-i18n="vAir">Water</span><span>BPJS</span>
             <span data-i18n="vTagihan">Bills</span><span class="on">Transfer</span><span>E-wallet</span><span data-i18n="vLain">More</span>
@@ -161,24 +162,26 @@ window.I18N = {
     stRound: 'Tap {n} of 6', stDone: 'Done!', running: 'Running…',
     lessonY: 'The small dot made your thumb {pct}% slower than the big one. That\'s Fitts\'s law.',
     lessonN: 'This time the small dot wasn\'t slower. With only 6 taps, the result is still random. Give it another go.',
-    copied: 'Link copied', shareT: 'How fast is your thumb?'
+    copied: 'Link copied', shareT: 'How fast is your thumb?', shareScore: 'My thumb: {sec} sec. Can you beat it?',
+    vsWin: 'You\'re faster than the site\'s maker ({me} sec).', vsLose: 'The site\'s maker averages {me} sec. You\'re {d} sec behind. One more go?', vsTie: 'A tie with the site\'s maker: {me} sec.'
   },
   id: {
     title: 'hukum ux: rasakan sendiri dalam satu menit',
     logo: 'hukum ux',
     kick: 'Tes 1 dari 7 · Hukum Fitts',
     h1: 'Seberapa cepat jempolmu?',
-    lead: 'Ketuk titik biru secepat mungkin, 6 kali. Dalam setengah menit, kamu merasakan Hukum Fitts, alasan tombol "Bayar" sering dibuat besar.',
-    start: 'Mulai tesnya', note: 'Tanpa daftar. Tidak ada data yang disimpan.', ready: 'Siap?',
+    lead: 'Cukup 6 ketukan. Kamu bakal tahu sendiri kenapa tombol "Bayar" selalu dibuat besar.',
+    start: 'Ukur jempolku', note: 'Tanpa daftar. Tidak ada data yang disimpan.', ready: 'Siap? Ketuk titik biru secepat mungkin.',
     stRound: 'Ketukan {n} dari 6', stDone: 'Selesai!', running: 'Sedang berjalan…',
-    resK: 'Hasilmu', sec: 'detik', learn: 'Pelajari kenapa', again: 'Coba lagi', shareBtn: 'Bagikan tes ini',
+    resK: 'Hasilmu', sec: 'detik', learn: 'Kenapa bisa begitu? →', again: 'Coba lagi', shareBtn: 'Bagikan tes ini',
     lessonY: 'Titik kecil membuat jempolmu {pct}% lebih lambat daripada titik besar. Itulah Hukum Fitts.',
     lessonN: 'Kali ini titik kecil tidak lebih lambat. Dengan 6 ketukan, hasilnya masih acak. Coba sekali lagi, ya.',
-    copied: 'Link disalin', shareT: 'Seberapa cepat jempolmu?',
-    allH: 'Semua 7 hukum, masing-masing satu menit',
+    copied: 'Link disalin', shareT: 'Seberapa cepat jempolmu?', shareScore: 'Jempolku {sec} detik. Kamu bisa lebih cepat?',
+    vsWin: 'Kamu lebih cepat dari pembuat situs ini ({me} detik).', vsLose: 'Pembuat situs ini butuh {me} detik. Kamu masih kalah {d} detik. Coba lagi?', vsTie: 'Sama cepat dengan pembuat situs ini: {me} detik.',
+    allH: '7 tes, masing-masing 1 menit',
     go: 'Coba, 1 menit →',
     fNo: 'No. 01 · HUKUM FITTS', fQ: 'Tombol mana yang lebih cepat?', fBill: 'Tagihan', fPayL: 'bayar', fDue: 'Jumlah tagihan', fPay: 'Bayar',
-    fD: 'Ketuk keduanya, masing-masing 12 kali. Kami catat waktumu.',
+    fD: 'Ketuk dua tombol bergantian, lalu lihat mana yang lebih cepat buat jempolmu.',
     hNo: 'No. 02 · HUKUM HICK', hQ: 'Pilih tenor.<br>Kok lama, ya?', hList: 'Pilih lama cicilan (tenor)',
     m3: '3 bulan', m6: '6 bulan', m12: '12 bulan', m24: '24 bulan',
     hD: 'Pilih tenor di empat layar yang berbeda, lalu lihat berapa lama kamu menimbang.',
@@ -186,7 +189,7 @@ window.I18N = {
     jNo: 'No. 03 · HUKUM JAKOB', jQ: 'Di mana angka 1?', jPin: 'PIN ponsel', jCalc: 'kalkulator',
     jD: 'Ketik PIN yang sama di dua keypad ini dan bandingkan waktunya.',
     mNo: 'No. 04 · HUKUM MILLER', mQ: 'Hafal dalam 5 detik?', mVa: 'Nomor rekening virtual (VA) kamu:', mType: 'Ketik lagi:',
-    vNo: 'No. 05 · EFEK VON RESTORFF', vQ: 'Cari tombol Transfer.', vPulsa: 'Pulsa', vListrik: 'Listrik', vAir: 'Air', vTagihan: 'Tagihan', vLain: 'Lainnya',
+    vNo: 'No. 05 · EFEK VON RESTORFF', vQ: 'Tombol Transfer di mana?', vPulsa: 'Pulsa', vListrik: 'Listrik', vAir: 'Air', vTagihan: 'Tagihan', vLain: 'Lainnya',
     pNo: 'No. 06 · ATURAN PEAK-END', pQ: 'Mana yang terasa lebih cepat?', pSend: 'Mengirim uang…', pAlmost: 'Hampir selesai!',
     pD: 'Tonton dua kali kirim uang, lalu pilih yang terasa lebih cepat.',
     dNo: 'No. 07 · AMBANG DOHERTY', dQ: 'Kapan mulai terasa lambat?', d01: '0,1 detik', d04: '0,4 detik', d1: '1 detik', d3: '3 detik',

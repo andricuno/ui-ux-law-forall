@@ -14,7 +14,7 @@ window.I18N = {
   },
   id: {
     logo: 'hukum ux', kick: 'Hukum 7 dari 7',
-    nextBtn: 'Kembali ke hukum pertama', nextK: 'Kembali ke hukum pertama', nextN: 'Hukum Fitts',
+    nextBtn: 'Kembali ke hukum pertama', nextK: 'Balik ke awal: Hukum Fitts', nextN: 'Tombol mana yang lebih cepat?',
     title: 'Ambang Doherty · Hukum UX untuk semua',
     site: 'Hukum UX untuk semua',
     h1: 'Ambang Doherty',

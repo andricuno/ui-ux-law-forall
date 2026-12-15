@@ -17,7 +17,7 @@ window.I18N = {
   },
   id: {
     logo: 'hukum ux', kick: 'Hukum 5 dari 7',
-    nextBtn: 'Hukum berikutnya', nextK: 'Hukum berikutnya', nextN: 'Aturan peak-end',
+    nextBtn: 'Hukum berikutnya', nextK: 'Berikutnya: Aturan peak-end', nextN: 'Mana yang terasa lebih cepat?',
     cmp: 'Sebagai perbandingan, sekali kedip mata butuh sekitar 0,1 sampai 0,4 detik.',
     title: 'Efek von Restorff · Hukum UX untuk semua',
     site: 'Hukum UX untuk semua',
