@@ -1,6 +1,7 @@
 // Text for the Doherty threshold page. Static English text is in index.html.
 window.I18N = {
   en: {
+    title: 'Doherty threshold · UX laws for all',
     idle: '',
     ready: 'Round {n} of {total}: tap "Show balance".',
     wait: 'Wait for the balance.',

@@ -1,6 +1,7 @@
 // Text for the von Restorff effect page. Static English text is in index.html.
 window.I18N = {
   en: {
+    title: 'Von Restorff effect · UX laws for all',
     s_pulsa: 'Credit', s_data: 'Data', s_listrik: 'Electricity', s_bpjs: 'BPJS', s_pdam: 'Water', s_internet: 'Internet',
     s_tv: 'Cable TV', s_asuransi: 'Insurance', s_game: 'Games', s_donasi: 'Donation', s_pajak: 'Tax', s_tiket: 'Tickets',
     promo: 'Promo', ask: 'Tap: {v}', goTxt: 'Show menu',

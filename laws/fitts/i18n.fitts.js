@@ -2,6 +2,7 @@
 // Here: English text that the script writes, and all Bahasa Indonesia text.
 window.I18N = {
   en: {
+    title: 'Fitts\'s law · UX laws for all',
     c_link: 'Small link, top', c_btn: 'Round button, top', c_chip: 'Small button, middle', c_full: 'Full-width button, bottom',
     idle: '',
     tapStart: 'Round {n} of {total}: tap the circle.',

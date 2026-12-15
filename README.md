@@ -39,14 +39,16 @@ The live site uses GitHub Pages. It serves the `main` branch, root folder.
 
 ## Writing rules
 
-- Write English in a plain style, based on ASD-STE100 Simplified Technical English: short sentences, active voice, one meaning for each word.
-- Write Bahasa Indonesia in the same plain style.
+- Write for people who are not designers. Use warm, plain words and stay to the point.
+- Connect the sentences in a paragraph with real links such as "while", "so" and "because" (in Bahasa: "sebaliknya", "akibatnya", "walaupun"). Avoid short, choppy lines.
+- Bahasa Indonesia uses "kamu", not "Anda".
+- Give times in seconds ("0,6 detik") with an everyday comparison. Put formulas behind a "Show the formula" toggle.
 - Write all text yourself. Do not copy text or figures from books or articles. Cite the source.
 - Say what the law does not do. Each page has a "Limits" section.
 
 ## Privacy
 
-The demos measure taps in the browser only. Nothing is sent or stored.
+The demos measure taps in the browser only. Nothing is sent or stored. The fonts are served from this site, so the pages make no requests to Google or any other third party.
 
 ## Sources
 
