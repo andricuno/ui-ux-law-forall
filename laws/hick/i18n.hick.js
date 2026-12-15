@@ -2,6 +2,7 @@
 // Here: English text that the script writes, and all Bahasa Indonesia text.
 window.I18N = {
   en: {
+    title: 'Hick\'s law · UX laws for all',
     months: '{n} months', month1: '30 days',
     ask: 'Tap: {v}',
     idle: '',

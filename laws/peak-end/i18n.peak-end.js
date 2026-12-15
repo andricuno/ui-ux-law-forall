@@ -1,6 +1,7 @@
 // Text for the Peak-end rule page. Static English text is in index.html.
 window.I18N = {
   en: {
+    title: 'Peak-end rule · UX laws for all',
     pick1: 'Check 1', pick2: 'Check 2', goTxt: 'Start check', goN: 'Start check {n}',
     idle: '',
     ready: 'Tap "Start check {n}".',

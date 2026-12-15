@@ -1,4 +1,4 @@
-/* Motion and color tokens, shared with erlandsalim/micro-interactions-library. */
+/* Motion and color tokens, shared with andricuno/micro-interactions-library. */
 :root{
   /* Durations */
   --dur-instant:100ms;  /* press, color change on hover */

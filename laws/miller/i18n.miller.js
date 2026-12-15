@@ -1,6 +1,7 @@
 // Text for the Miller's law page. Static English text is in index.html.
 window.I18N = {
   en: {
+    title: 'Miller\'s law · UX laws for all',
     k_chunk: 'In groups', k_block: 'One block',
     idle: '',
     ready: 'Number {n} of {total} ({kind}): tap "Show number".',

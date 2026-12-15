@@ -2,6 +2,7 @@
 // Here: English text that the script writes, and all Bahasa Indonesia text.
 window.I18N = {
   en: {
+    title: 'Jakob\'s law · UX laws for all',
     kp_phone: 'Phone keypad', kp_calc: 'Calculator keypad',
     idle: '',
     ready: 'PIN {n} of {total}, {kp}. Tap "Show PIN".',
