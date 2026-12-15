@@ -1,9 +1,12 @@
 // Von Restorff effect. Find a named service in a grid of 12. Three cases:
 // no highlight, the target is highlighted, another tile is highlighted.
+// People scan from the top, so the target's spot is balanced: the 12 tiles
+// split into 3 bands of 4 in reading order (top, middle, bottom) and every
+// case puts the target once in each band. The exact tile stays random.
 (() => {
   const $ = s => document.querySelector(s);
   const t = (k, v) => window.i18n.t(k, v);
-  const CASES = ['none', 'target', 'other'], EACH = 3;
+  const CASES = ['none', 'target', 'other'], BANDS = 3, PER = 12 / BANDS;
   const COLOR = { none: 'var(--s3)', target: 'var(--s1)', other: 'var(--s2)' };
   const SVC = ['pulsa', 'data', 'listrik', 'bpjs', 'pdam', 'internet', 'tv', 'asuransi', 'game', 'donasi', 'pajak', 'tiket'];
   const phone = $('#phone'), go = $('#go'), grid = $('#grid'), ask = $('#ask'), status = $('#status'), prog = $('#prog');
@@ -21,7 +24,7 @@
   }
   function preview() { grid.innerHTML = SVC.map((s, i) => tile(s, i === 4)).join(''); grid.classList.add('idle'); ask.textContent = ''; }
   function start() {
-    trials = shuffle(CASES.flatMap(c => Array(EACH).fill(c))); idx = -1; results = [];
+    trials = shuffle(CASES.flatMap(c => [...Array(BANDS).keys()].map(band => ({ c, band })))); idx = -1; results = [];
     $('#startBtn').hidden = true;
     $('.stage').scrollIntoView({ block: innerWidth <= 700 ? 'start' : 'center', behavior: reduced() ? 'auto' : 'smooth' });
     next();
@@ -33,8 +36,8 @@
     phase = 'ready'; setStatus();
   }
   function show(e) {
-    const order = shuffle([...SVC]), c = trials[idx];
-    want = order[Math.floor(Math.random() * 12)];
+    const order = shuffle([...SVC]), { c, band } = trials[idx];
+    want = order[band * PER + Math.floor(Math.random() * PER)];
     const others = order.filter(s => s !== want), hl = c === 'target' ? want : c === 'other' ? others[Math.floor(Math.random() * others.length)] : null;
     ask.textContent = t('ask', { v: t('s_' + want) });
     grid.innerHTML = order.map(s => tile(s, s === hl)).join('');
@@ -47,7 +50,7 @@
     const b = e.target.closest('.vr-tile'); if (!b) return;
     e.preventDefault();
     const ok = b.dataset.s === want;
-    results.push({ c: trials[idx], ms: (e.timeStamp || performance.now()) - t0, ok });
+    results.push({ c: trials[idx].c, ms: (e.timeStamp || performance.now()) - t0, ok });
     if (!ok) b.classList.add('bad');
     phase = 'gap'; setStatus(); setTimeout(next, ok ? 150 : 500);
   });
