@@ -211,6 +211,12 @@ td.r,th.r{text-align:right}
 .app-pair button,.app-btn2{height:52px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);font:inherit;font-size:16px;font-weight:500;cursor:pointer}
 .app-q{position:absolute;left:16px;right:16px;bottom:80px;text-align:center;font-size:15px}
 .app-q:empty{display:none}
+.ml-keys{position:absolute;left:24px;right:24px;top:274px;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.ml-keys.off{visibility:hidden}
+.ml-keys button{height:50px;border:0;border-radius:25px;background:none;color:var(--ink);font:inherit;font-size:24px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.ml-keys button:active{background:var(--stage)}
+@media (hover:hover){.ml-keys button:hover{background:var(--stage)}}
+.ml-keys .del{font-size:20px;color:var(--muted)}
 .app-input{position:absolute;left:16px;right:16px;height:56px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);font:inherit;font-size:22px;letter-spacing:.06em;font-variant-numeric:tabular-nums}
 .app-input:focus{outline:2px solid var(--ink);outline-offset:1px}
 .bars .lbl{fill:var(--ink)}

@@ -16,7 +16,7 @@
   const sec = v => (v / 1000).toLocaleString(window.i18n.lang === 'id' ? 'id-ID' : 'en-US', { minimumFractionDigits: 1, maximumFractionDigits: 2 });
   const fmt = v => Math.round(v).toLocaleString(window.i18n.lang === 'id' ? 'id-ID' : 'en-US');
   const median = a => { const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
-  const tile = (s, hl) => `<button type="button" class="vr-tile${hl ? ' hl' : ''}" tabindex="-1" data-s="${s}"><i aria-hidden="true"><svg><use href="../../assets/svc-icons.svg#i-${s === 'pdam' ? 'air' : s}"/></svg></i><span>${t('s_' + s)}</span>${hl ? `<b>${t('promo')}</b>` : ''}</button>`;
+  const tile = (s, hl) => `<button type="button" class="vr-tile${hl ? ' hl' : ''}" data-s="${s}"><i aria-hidden="true"><svg><use href="../../assets/svc-icons.svg#i-${s === 'pdam' ? 'air' : s}"/></svg></i><span>${t('s_' + s)}</span>${hl ? `<b>${t('promo')}</b>` : ''}</button>`;
 
   function setStatus() {
     status.textContent = t({ idle: 'idle', ready: 'ready', aim: 'aim', done: 'done', gap: 'aim' }[phase], { n: idx + 1, total: trials.length });
@@ -68,6 +68,7 @@
     if (!results.length) return;
     const errs = results.filter(r => !r.ok).length;
     $('#summary').textContent = t('sum', { a: sec(ms('target')), b: sec(ms('none')), c: sec(ms('other')) }) + ' ' + t(ms('target') < ms('none') && ms('other') > ms('none') ? 'sumYes' : 'sumNo') + (errs ? ' ' + t('errs', { n: errs }) : '');
+    if (ms('target')) $('#results').dataset.share = t('shareScore', { a: sec(ms('target')) });
     const top = Math.max(...results.filter(r => r.ok).map(r => r.ms), 1000), step = top > 3000 ? 1000 : 500;
     renderBars($('#chart'), CASES.map(c => ({ label: t('c_' + c), value: ms(c), color: COLOR[c], text: t('msv', { v: sec(ms(c)) }), dots: results.filter(r => r.c === c && r.ok).map(r => r.ms) })),
       { max: step * Math.ceil(top / step), step, fmt: v => sec(v), axis: t('axX') });

@@ -55,7 +55,9 @@
   function render() {
     if (!results.length) return;
     const under = pct(r => r.d <= 400), over = pct(r => r.d > 400);
-    $('#summary').textContent = t('sum', { a: under, b: over }) + ' ' + t(under > over ? 'sumYes' : 'sumNo');
+    $('#summary').textContent = t('sum', { a: under, b: over }) + ' ' + t(under >= 75 && under > over ? 'sumYes' : 'sumNo');
+    const slowAt = DELAYS.find(d => pct(r => r.d === d) < 50);
+    $('#results').dataset.share = slowAt === DELAYS[0] ? t('shareAll') : slowAt ? t('shareAt', { v: (slowAt / 1000).toLocaleString(window.i18n.lang === 'id' ? 'id-ID' : 'en-US') }) : t('shareNone');
     renderBars($('#chart'), DELAYS.map(d => ({ label: t('ms', { v: (d / 1000).toLocaleString(window.i18n.lang === 'id' ? 'id-ID' : 'en-US') }), value: pct(r => r.d === d), color: d <= 400 ? 'var(--s1)' : 'var(--s2)', text: pct(r => r.d === d) + '%' })),
       { max: 100, step: 25, fmt: v => v + '%', axis: t('axX') });
   }

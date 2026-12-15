@@ -13,6 +13,9 @@ window.I18N = {
     sum: 'On average, you remembered {c} of 12 digits when they were grouped, but only {b} when they were one block.',
     sumYes: 'The groups helped, because 3 short groups are easier to hold than 12 separate digits.',
     sumNo: 'This time, the groups didn\'t help you. That can happen with only 6 tries, so give it another go.',
+    sumUp: 'On average, you remembered {c} of 12 digits when they were grouped, and {b} when they were one block.',
+    sumTie: 'On average, you remembered {c} of 12 digits both ways, grouped or as one block.',
+    shareScore: 'I remembered {c} of 12 VA digits after 4 seconds. How many can you?',
     axX: 'Correct digits (of 12)'
   },
   id: {
@@ -39,6 +42,9 @@ window.I18N = {
     sum: 'Rata-rata, kamu mengingat {c} dari 12 digit saat nomornya dikelompokkan, tapi hanya {b} saat nomornya satu blok.',
     sumYes: 'Kelompok membantu, karena 3 kelompok pendek lebih mudah diingat daripada 12 digit terpisah.',
     sumNo: 'Kali ini, kelompok tidak membantumu. Itu bisa terjadi karena hanya ada 6 percobaan. Coba sekali lagi, ya.',
+    sumUp: 'Rata-rata, kamu mengingat {c} dari 12 digit saat nomornya dikelompokkan, dan {b} saat nomornya satu blok.',
+    sumTie: 'Rata-rata, kamu mengingat {c} dari 12 digit, baik saat dikelompokkan maupun saat satu blok.',
+    shareScore: 'Aku ingat {c} dari 12 digit nomor VA dalam 4 detik. Kamu berapa?',
     axX: 'Digit yang benar (dari 12)',
     fH: 'Cara kerjanya',
     f1: 'Coba ingat nomor ponsel. Daripada mengingat 0812 3456 7890 sebagai dua belas angka terpisah, kamu cukup mengingat tiga kelompok pendek, jadi ingatanmu jauh lebih ringan.',

@@ -55,8 +55,7 @@
     times.push({ s: sizes[times.length], dt: dt > 0 && dt < 30 ? dt : (performance.now() - shown) / 1000 });
     pg.style.width = Math.round(times.length / N * 100) + '%';
     if (times.length < N) { setStatus(); place(); return; }
-    phase = 'done'; dot.hidden = true; idle.hidden = false;
-    mini.querySelector('.cta-in').hidden = false;
+    phase = 'done'; dot.hidden = true; idle.hidden = false; // "Try again" lives in the result card only
     setStatus(); show();
     res.hidden = false;
     if (res.getBoundingClientRect().top > innerHeight - 80) res.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' });
@@ -73,7 +72,7 @@
     const avg = mean(times.map(x => x.dt));
     score = fmt(avg);
     $('#miniAvg').textContent = score;
-    $('#miniLesson').textContent = pct > 0 ? t('lessonY', { pct }) : t('lessonN');
+    $('#miniLesson').textContent = pct >= 10 ? t('lessonY', { pct }) : pct >= 1 ? t('lessonC', { pct }) : t('lessonN');
     // Benchmark: the site maker's own average (Erland, 0.60 s per tap).
     const d = Math.round((avg - MAKER) * 100) / 100;
     $('#miniVs').textContent = d === 0 ? t('vsTie', { me: fmt(MAKER) })
@@ -81,6 +80,7 @@
   }
 
   starts.forEach(b => b.addEventListener('click', start));
+  idle.addEventListener('click', () => { if (phase === 'idle') start(); }); // the blue dot the status line points at starts the test too
   document.addEventListener('langchange', () => { setStatus(); show(); });
 
   // Share: native sheet on phones, copy the link elsewhere.

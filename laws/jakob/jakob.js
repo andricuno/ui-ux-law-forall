@@ -27,7 +27,7 @@
   function paintDots() { dots.forEach((d, i) => { d.className = i < pos ? 'is-fill' : (i === pos && phase === 'type' ? 'is-cur' : ''); }); }
 
   function drawKeys(k) {
-    keys.innerHTML = LAYOUT[k].map(d => d === null ? '<span></span>' : `<button type="button" class="jk-key num" tabindex="-1" data-d="${d}">${d}</button>`).join('');
+    keys.innerHTML = LAYOUT[k].map(d => d === null ? '<span></span>' : `<button type="button" class="jk-key num" data-d="${d}">${d}</button>`).join('');
   }
 
   function start() {
@@ -107,7 +107,9 @@
     if (results.length < 2) return;
     const p = avg('phone'), c = avg('calc');
     let s = t('sumBase', { p: sec(p), c: sec(c) }) + ' ';
-    s += c > p ? t('sumSlow', { pct: Math.round((c / p - 1) * 100) }) : t('sumNot');
+    const pct = Math.round((c / p - 1) * 100);
+    s += pct >= 10 ? t('sumSlow', { pct }) : pct >= 1 ? t('sumClose', { pct }) : t('sumNot');
+    $('#results').dataset.share = t('shareScore', { p: sec(p), c: sec(c) });
     s += ' ' + t('sumErr', { p: sum('phone', 'errs'), c: sum('calc', 'errs') });
     $('#summary').textContent = s;
     renderChart();
