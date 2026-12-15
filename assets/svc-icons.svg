@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+<!-- Flat service icons for the von Restorff demos. Generic shapes only, no brand logos.
+     24x24, one colour (currentColor), so the highlighted tile stays the only coloured one. -->
+<symbol id="i-pulsa" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm0 3v12.5h8V5zm4 13.6a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2z"/></symbol>
+<symbol id="i-data" viewBox="0 0 24 24"><rect x="3" y="15" width="3.5" height="6" rx="1"/><rect x="8" y="11" width="3.5" height="10" rx="1"/><rect x="13" y="7" width="3.5" height="14" rx="1"/><rect x="18" y="3" width="3.5" height="18" rx="1"/></symbol>
+<symbol id="i-listrik" viewBox="0 0 24 24"><path d="M13.5 2 4.5 13.5h6.5L10 22l9.5-12h-6.5z"/></symbol>
+<symbol id="i-bpjs" viewBox="0 0 24 24"><path d="M9.5 3h5a1 1 0 0 1 1 1v4.5H20a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1h-4.5V20a1 1 0 0 1-1 1h-5a1 1 0 0 1-1-1v-4.5H4a1 1 0 0 1-1-1v-5a1 1 0 0 1 1-1h4.5V4a1 1 0 0 1 1-1z"/></symbol>
+<symbol id="i-air" viewBox="0 0 24 24"><path d="M12 2.5C8 8 5.5 11.5 5.5 15a6.5 6.5 0 0 0 13 0c0-3.5-2.5-7-6.5-12.5z"/></symbol>
+<symbol id="i-internet" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" d="M3 9.2a12.8 12.8 0 0 1 18 0M6.4 12.8a8 8 0 0 1 11.2 0"/><circle cx="12" cy="17.6" r="2.4"/></symbol>
+<symbol id="i-tv" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M3.5 4.5h17a1.5 1.5 0 0 1 1.5 1.5v11a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 17V6a1.5 1.5 0 0 1 1.5-1.5zM4.5 7v9h15V7zM8 20h8v2H8z"/></symbol>
+<symbol id="i-asuransi" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5zm-1.2 13.6-3.6-3.6 1.5-1.5 2.1 2.1 4.8-4.8 1.5 1.5z"/></symbol>
+<symbol id="i-game" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M7 6.5h10a5 5 0 0 1 4.9 6l-.9 4.5a2.5 2.5 0 0 1-4.2 1.3L14.5 16h-5l-2.3 2.3A2.5 2.5 0 0 1 3 17l-.9-4.5A5 5 0 0 1 7 6.5zM7 9.5v1.8H5.2v2H7v1.8h2v-1.8h1.8v-2H9V9.5zm9 .3a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zm2 2.8a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"/></symbol>
+<symbol id="i-donasi" viewBox="0 0 24 24"><path d="M12 21s-8.5-5.3-8.5-11.2A4.8 4.8 0 0 1 12 6.6a4.8 4.8 0 0 1 8.5 3.2C20.5 15.7 12 21 12 21z"/></symbol>
+<symbol id="i-pajak" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M6 2h9l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm3.5 8.2a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8zm5 5a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8zM14.3 10 8.6 17.3l1.1.9 5.7-7.3z"/></symbol>
+<symbol id="i-tiket" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M3 6h18v4a2 2 0 0 0 0 4v4H3v-4a2 2 0 0 0 0-4zm11 1.5v2h1.6v-2zm0 3.5v2h1.6v-2zm0 3.5v2h1.6v-2z"/></symbol>
+<symbol id="i-tagihan" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M5 2h14v20l-2.3-1.5-2.4 1.5-2.3-1.5-2.3 1.5-2.4-1.5L5 22zm3 5v2h8V7zm0 4v2h8v-2zm0 4v2h5v-2z"/></symbol>
+<symbol id="i-transfer" viewBox="0 0 24 24"><path d="M3 6.5h12V3.5l5.5 4.5-5.5 4.5V9.5H3zM21 17.5H9v3l-5.5-4.5L9 11.5v3h12z"/></symbol>
+<symbol id="i-ewallet" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M5 4h11a1 1 0 0 1 1 1v2h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm10.5 7v3.5H21V11zm1.6 1.1a.7.7 0 1 0 0 1.4.7.7 0 0 0 0-1.4z"/></symbol>
+<symbol id="i-lain" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></symbol>
+</svg>

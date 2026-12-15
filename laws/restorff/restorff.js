@@ -13,7 +13,7 @@
   const sec = v => (v / 1000).toLocaleString(window.i18n.lang === 'id' ? 'id-ID' : 'en-US', { minimumFractionDigits: 1, maximumFractionDigits: 2 });
   const fmt = v => Math.round(v).toLocaleString(window.i18n.lang === 'id' ? 'id-ID' : 'en-US');
   const median = a => { const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
-  const tile = (s, hl) => `<button type="button" class="vr-tile${hl ? ' hl' : ''}" tabindex="-1" data-s="${s}"><i aria-hidden="true">${t('s_' + s)[0]}</i><span>${t('s_' + s)}</span>${hl ? `<b>${t('promo')}</b>` : ''}</button>`;
+  const tile = (s, hl) => `<button type="button" class="vr-tile${hl ? ' hl' : ''}" tabindex="-1" data-s="${s}"><i aria-hidden="true"><svg><use href="../../assets/svc-icons.svg#i-${s === 'pdam' ? 'air' : s}"/></svg></i><span>${t('s_' + s)}</span>${hl ? `<b>${t('promo')}</b>` : ''}</button>`;
 
   function setStatus() {
     status.textContent = t({ idle: 'idle', ready: 'ready', aim: 'aim', done: 'done', gap: 'aim' }[phase], { n: idx + 1, total: trials.length });
