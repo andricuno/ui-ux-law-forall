@@ -8,7 +8,7 @@ window.I18N = {
     tapStart: 'Round {n} of {total}: tap "Show options".',
     tapTarget: 'Now tap the tenor that the screen asks for.',
     done: 'All done! Your results are below.',
-    sum: '4 times more options made you {pct}% slower. With 2 options you took {a} sec, with 8 options {b} sec.',
+    sum: 'Four times the options made you {pct}% slower. You took {a} sec with 2 options and {b} sec with 8.',
     sumNot: 'This time, 8 options didn\'t slow you down. That can happen with only 12 taps, so give it another go.',
     errs: 'You tapped the wrong tenor {n} time(s), so those taps aren\'t in the chart.',
     lgTap: 'One tap', lgMed: 'Your typical time (median)', lgFit: 'Hick\'s law, fitted to your taps',

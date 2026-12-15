@@ -7,7 +7,7 @@ window.I18N = {
     tapStart: 'Round {n} of {total}: tap the circle.',
     tapTarget: 'Now tap "Pay" as fast as you can.',
     done: 'All done! Your results are below.',
-    sumFaster: '<b>The big button at the bottom was {pct}% faster for you.</b> On average it took {full} sec, the small link {link} sec.',
+    sumFaster: '<b>The big button at the bottom was {pct}% faster for you.</b> On average: {full} sec for the big button, {link} sec for the small link.',
     sumNot: 'This time, <b>the small link wasn\'t slower than the big button</b>. Try again on your phone with your thumb, where the difference is usually easier to see.',
     misses: 'missed: {n}', avg: 'average time',
     fitOk: 'The harder the button, the longer you took, just as the law predicts. (You used a {dev}.)',
