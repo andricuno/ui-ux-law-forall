@@ -17,7 +17,7 @@ window.I18N = {
   },
   id: {
     logo: 'hukum ux', kick: 'Hukum 3 dari 7',
-    nextBtn: 'Hukum berikutnya', nextK: 'Hukum berikutnya', nextN: 'Hukum Miller',
+    nextBtn: 'Hukum berikutnya', nextK: 'Berikutnya: Hukum Miller', nextN: 'Hafal dalam 5 detik?',
     title: 'Hukum Jakob · Hukum UX untuk semua',
     site: 'Hukum UX untuk semua',
     h1: 'Hukum Jakob',

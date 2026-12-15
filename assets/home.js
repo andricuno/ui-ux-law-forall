@@ -62,13 +62,22 @@
     if (res.getBoundingClientRect().top > innerHeight - 80) res.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' });
   }
 
+  const MAKER = 0.6; // seconds per tap, the site maker's average
+  let score = null;
+
   function show() {
     if (phase !== 'done') return;
     const small = mean(times.filter(x => x.s === SMALL).map(x => x.dt));
     const big = mean(times.filter(x => x.s === BIG).map(x => x.dt));
     const pct = big > 0 ? Math.round((small / big - 1) * 100) : 0;
-    $('#miniAvg').textContent = fmt(mean(times.map(x => x.dt)));
+    const avg = mean(times.map(x => x.dt));
+    score = fmt(avg);
+    $('#miniAvg').textContent = score;
     $('#miniLesson').textContent = pct > 0 ? t('lessonY', { pct }) : t('lessonN');
+    // Benchmark: the site maker's own average (Erland, 0.60 s per tap).
+    const d = Math.round((avg - MAKER) * 100) / 100;
+    $('#miniVs').textContent = d === 0 ? t('vsTie', { me: fmt(MAKER) })
+      : d < 0 ? t('vsWin', { me: fmt(MAKER) }) : t('vsLose', { me: fmt(MAKER), d: fmt(d) });
   }
 
   starts.forEach(b => b.addEventListener('click', start));
@@ -78,8 +87,9 @@
   document.querySelectorAll('.js-share').forEach(b => b.addEventListener('click', async () => {
     const url = location.origin + location.pathname + '?lang=' + window.i18n.lang;
     try {
-      if (navigator.share) { await navigator.share({ title: t('shareT'), url }); return; }
-      await navigator.clipboard.writeText(url);
+      const text = phase === 'done' && score ? t('shareScore', { sec: score }) : t('shareT');
+      if (navigator.share) { await navigator.share({ title: t('shareT'), text, url }); return; }
+      await navigator.clipboard.writeText(text + ' ' + url);
       const label = b.querySelector('span') || b;
       const old = label.textContent; label.textContent = t('copied');
       setTimeout(() => { label.textContent = old; }, 2000);

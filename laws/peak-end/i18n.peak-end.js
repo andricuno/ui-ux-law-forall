@@ -15,7 +15,7 @@ window.I18N = {
   },
   id: {
     logo: 'hukum ux', kick: 'Hukum 6 dari 7',
-    nextBtn: 'Hukum berikutnya', nextK: 'Hukum berikutnya', nextN: 'Ambang Doherty',
+    nextBtn: 'Hukum berikutnya', nextK: 'Berikutnya: Ambang Doherty', nextN: 'Kapan mulai terasa lambat?',
     title: 'Aturan peak-end · Hukum UX untuk semua',
     site: 'Hukum UX untuk semua',
     h1: 'Aturan peak-end',
