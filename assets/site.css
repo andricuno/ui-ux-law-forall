@@ -220,7 +220,8 @@ td.r,th.r{text-align:right}
 .vr-grid{position:absolute;left:16px;right:16px;top:104px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .vr-grid.idle{opacity:.45;pointer-events:none}
 .vr-tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;height:84px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);font:inherit;font-size:13px;cursor:pointer}
-.vr-tile i{width:28px;height:28px;border-radius:50%;background:var(--well);font-style:normal;font-size:13px;font-weight:500;display:grid;place-items:center}
+.vr-tile i{width:30px;height:30px;border-radius:9px;background:var(--well);color:var(--muted);display:grid;place-items:center}
+.vr-tile svg{width:17px;height:17px;fill:currentColor}
 .vr-tile.hl{border:2px solid var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--panel))}
 .vr-tile.hl i{background:var(--accent);color:#fff}
 .vr-tile b{position:absolute;top:-8px;right:-4px;padding:1px 6px;border-radius:8px;background:var(--accent);color:#fff;font-size:10px;font-weight:500}

@@ -18,7 +18,7 @@
 
 /* the mini test screen */
 .mini{position:relative;width:280px;height:500px;border:8px solid var(--ink);border-radius:40px;background:#fff;overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none}
-.mini .st{position:absolute;top:16px;left:0;right:0;text-align:center;font-family:var(--mono);font-size:13px;color:#5f6368}
+.mini .st{position:absolute;top:16px;left:16px;right:16px;text-align:center;font-family:Geist,system-ui,sans-serif;font-size:14px;font-weight:500;line-height:1.35;color:#3c4043}
 .mini .idle{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
 .mini .idle i{width:64px;height:64px;border-radius:50%;background:var(--laut);animation:grow 2.4s ease-in-out infinite}
 .mini .dot{position:absolute;border:0;padding:0;border-radius:50%;background:var(--laut);cursor:pointer;animation:tdot 150ms ease-out}
@@ -36,7 +36,8 @@
   grid-template-areas:'fitts hick hick' 'fitts hick hick' 'jakob miller vonr' 'peak doherty note'}
 .lc{position:relative;display:flex;flex-direction:column;gap:12px;padding:24px;border-radius:22px;text-decoration:none;color:var(--ink);background:var(--t)}
 .lc:hover{color:var(--ink)}
-.lc .no{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--c)}
+.lc .no{font-size:15px;font-weight:600;color:var(--c)}
+.lc .no em{font-style:normal;font-weight:500;color:var(--muted);margin-right:8px}
 .lc .q{font-family:var(--display);font-weight:800;font-size:30px;line-height:1.05}
 .lc .d{font-size:14px;line-height:1.55}
 .lc .lc-go{font-weight:600;font-size:14px;color:var(--c)}
@@ -99,10 +100,11 @@
 
 /* von Restorff snippet: service grid, one tile stands out */
 .v-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:250px;padding:12px}
-.v-grid span{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;color:var(--muted)}
-.v-grid span::before{content:"";width:30px;height:30px;border-radius:9px;background:#eceae6}
-.v-grid span.on{color:var(--ink);font-weight:600}
-.v-grid span.on::before{background:var(--kunyit)}
+.v-grid>span{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;color:var(--muted)}
+.v-grid i{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#eceae6;color:#8a857d}
+.v-grid svg{width:17px;height:17px;fill:currentColor}
+.v-grid>span.on{color:var(--ink);font-weight:600}
+.v-grid>span.on i{background:var(--kunyit);color:#fff}
 
 /* Peak-end snippet: two progress bars */
 .p-bars{display:flex;flex-direction:column;gap:22px;max-width:220px;padding:18px;margin-top:4px}
