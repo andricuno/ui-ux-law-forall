@@ -36,7 +36,8 @@
   grid-template-areas:'fitts hick hick' 'fitts hick hick' 'jakob miller vonr' 'peak doherty note'}
 .lc{position:relative;display:flex;flex-direction:column;gap:12px;padding:24px;border-radius:22px;text-decoration:none;color:var(--ink);background:var(--t)}
 .lc:hover{color:var(--ink)}
-.lc .no{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--c)}
+.lc .no{font-size:15px;font-weight:600;color:var(--c)}
+.lc .no em{font-style:normal;font-weight:500;color:var(--muted);margin-right:8px}
 .lc .q{font-family:var(--display);font-weight:800;font-size:30px;line-height:1.05}
 .lc .d{font-size:14px;line-height:1.55}
 .lc .lc-go{font-weight:600;font-size:14px;color:var(--c)}
