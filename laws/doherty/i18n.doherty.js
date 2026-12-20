@@ -17,7 +17,7 @@ window.I18N = {
     ms: '{v} sec', axX: 'Answers that felt instant'
   },
   id: {
-    logo: 'hukum ux', kick: 'Hukum 7 dari 7',
+    logo: 'hukum ux', sisMicro: 'Micro-interaction', kick: 'Hukum 7 dari 7',
     nextBtn: 'Kembali ke hukum pertama', nextK: 'Balik ke awal: Hukum Fitts', nextN: 'Tombol mana yang lebih cepat?',
     title: 'Ambang Doherty · Hukum UX untuk semua',
     site: 'Hukum UX untuk semua',

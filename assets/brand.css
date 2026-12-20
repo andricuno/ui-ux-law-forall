@@ -26,6 +26,13 @@
 .rd .lang{border:2px solid var(--line);border-radius:12px;font-weight:600}
 .rd .lang button{height:44px;min-width:52px;font-weight:600;background:#fff;color:#5f6368}
 .rd .lang button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.top-r{display:flex;align-items:center;gap:16px}
+.rd .top a.home,.sis{white-space:nowrap}
+.sis{font-size:15px;font-weight:500;color:#5f6368;text-decoration:none}
+@media (hover:hover){.sis:hover{color:var(--ink);text-decoration:underline}}
+@media (max-width:420px){.top-r{gap:10px}.sis{font-size:14px}}
+/* small phones: the link moves under the wordmark */
+@media (max-width:389px){.rd .top{flex-wrap:wrap;row-gap:8px}.top-r{display:contents}.top-r .lang{order:1;margin-left:auto}.rd .top::after{content:"";order:2;flex-basis:100%;height:0}.top-r .sis{order:3}}
 
 /* labels */
 .kick{margin:0;font-family:var(--mono);font-size:14px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;color:var(--laut-ink)}

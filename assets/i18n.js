@@ -29,7 +29,7 @@
     document.querySelectorAll('a[data-keep-lang]').forEach(a => {
       const u = new URL(a.getAttribute('href'), location.href);
       u.searchParams.set('lang', lang);
-      a.href = u.pathname + u.search;
+      a.href = u.origin === location.origin ? u.pathname + u.search : u.href;
     });
     document.dispatchEvent(new CustomEvent('langchange', { detail: lang }));
   }

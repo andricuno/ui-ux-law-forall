@@ -19,7 +19,7 @@ window.I18N = {
     axX: 'Correct digits (of 12)'
   },
   id: {
-    logo: 'hukum ux', kick: 'Hukum 4 dari 7',
+    logo: 'hukum ux', sisMicro: 'Micro-interaction', kick: 'Hukum 4 dari 7',
     nextBtn: 'Hukum berikutnya', nextK: 'Berikutnya: Efek von Restorff', nextN: 'Tombol Transfer di mana?',
     title: 'Hukum Miller · Hukum UX untuk semua',
     site: 'Hukum UX untuk semua',

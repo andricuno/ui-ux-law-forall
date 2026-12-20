@@ -27,7 +27,7 @@ window.I18N = {
     lblSmall: 'small {v}', lblBig: 'wide {v}'
   },
   id: {
-    logo: 'hukum ux', kick: 'Hukum 1 dari 7',
+    logo: 'hukum ux', sisMicro: 'Micro-interaction', kick: 'Hukum 1 dari 7',
     mK: 'Kenapa begitu? · gulir pelan-pelan', mH: 'Satu titik, tiga cerita',
     m1H: 'Jauh itu lambat', m1: 'Jempolmu harus menempuh jarak dulu. Makin jauh titiknya dari jempol, makin lama ia sampai.',
     m2H: 'Kecil juga lambat', m2: 'Titik kecil memaksamu melambat di akhir supaya tepat sasaran. Karena itu tombol "Bayar" dibuat lebar dan ditaruh di bawah, dekat jempol.',
