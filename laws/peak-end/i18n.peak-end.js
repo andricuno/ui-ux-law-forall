@@ -17,7 +17,7 @@ window.I18N = {
     sv: '{v} sec', yourPick: 'your pick', axX: 'Real time (seconds)'
   },
   id: {
-    logo: 'hukum ux', kick: 'Hukum 6 dari 7',
+    logo: 'hukum ux', sisMicro: 'Micro-interaction', kick: 'Hukum 6 dari 7',
     nextBtn: 'Hukum berikutnya', nextK: 'Berikutnya: Ambang Doherty', nextN: 'Kapan mulai terasa lambat?',
     title: 'Aturan peak-end · Hukum UX untuk semua',
     site: 'Hukum UX untuk semua',
